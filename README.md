@@ -1,13 +1,15 @@
 # THPT & Hệ Thống Kỹ Năng Giáo Dục Đa Ngành (EduSkills-VN)
 
-Hệ thống gồm **26 Agent Skills tự chứa hoạt động thật** (cài được từng skill hoặc toàn bộ bằng `npx skills add` và dùng độc lập ngay bằng cách dán `SKILL.md` vào chatbot):
-- **16 skills THPT (`v2.4.0`):** Gia sư thích ứng & trợ lý học liệu cho học sinh, giáo viên lớp 10–12 (GDPT 2018 & QĐ 764/QĐ-BGDĐT).
-- **8 skills Đại học & Nghiên cứu đa ngành — Giai đoạn 1 (`v1.0.0`, trạng thái `behavior-tested`):** Hỗ trợ chuyển tiếp THPT $\to$ Đại học, học đại cương, viết học thuật và phương pháp nghiên cứu.
-- **2 skills Tư vấn học sinh (`v1.0.0`, trạng thái `structurally-valid`):** Hướng nghiệp–xếp 15 nguyện vọng (`TT 06/2026/TT-BGDĐT`) và tham vấn tâm lý học đường chuẩn đạo đức/an toàn khẩn cấp `111` (`TT 18/2025/TT-BGDĐT`). *(Kiến trúc 4 lớp mở rộng có Catalog & Bản đồ tiên quyết cho các giai đoạn sau ở trạng thái `planned`, không tạo thư mục rỗng và không tuyên bố bao phủ mọi ngành trước khi kiểm chứng.)*
+Hệ thống gồm **30 Agent Skills tự chứa hoạt động thật** (cài được từng skill hoặc toàn bộ bằng `npx skills add` và dùng độc lập ngay bằng cách dán `SKILL.md` vào chatbot):
+- **16 skills THPT (`v2.5.0`, riêng `tao-quiz-bgd` `v2.9.0` chuyên tạo đề THPT chuẩn QĐ 764 đủ 3 dạng):** Gia sư thích ứng chuẩn giải thích dễ hiểu (Plain-Vietnamese First) cho học sinh, giáo viên lớp 10–12.
+- **8 skills Đại học & Nghiên cứu đa ngành — Giai đoạn 1 (`v1.1.0`, trạng thái `behavior-tested`):** Hỗ trợ chuyển tiếp THPT $\to$ Đại học, học đại cương, viết học thuật và phương pháp nghiên cứu.
+- **2 skills Tư vấn học sinh (`v1.1.0`, trạng thái `structurally-valid`):** Hướng nghiệp–xếp 15 nguyện vọng (`TT 06/2026/TT-BGDĐT`) và tham vấn tâm lý học đường chuẩn đạo đức/an toàn khẩn cấp `111` (`TT 18/2025/TT-BGDĐT`).
+- **4 skills Công cụ học tập cho mọi người dùng (`v1.0.0`, Content-First):** `tao-quiz` (quiz thông thường đủ 3 dạng: trắc nghiệm, đúng/sai 4 ý, trả lời ngắn + HTML làm bài), `tao-flashcard` (lật thẻ HTML + CSV Anki), `thiet-ke-so-do-anh` (SVG/Mermaid/HTML + prompt tạo ảnh chuẩn nhãn), `lap-lich-nhac-hoc` (lịch học thực tế + prompt nhắc **Gemini Tasks** + file **`.ics`**).
 
-> **Báo cáo kiểm chứng & Mở rộng mới nhất:**
-> - **Báo cáo THPT (Không dùng Skill vs Có dùng Skill):** [`docs/09_BAO_CAO_KIEM_CHUNG_SKILLS.md`](docs/09_BAO_CAO_KIEM_CHUNG_SKILLS.md)
-> - **Báo cáo Mở rộng Đa ngành Giai đoạn 1:** [`docs/12_BAO_CAO_MO_RONG_DA_NGANH_GIAI_DOAN_1.md`](docs/12_BAO_CAO_MO_RONG_DA_NGANH_GIAI_DOAN_1.md) • [Catalog đa ngành](catalog/CATALOG.md) • [Bản đồ tiên quyết](catalog/PREREQUISITE_MAP.md)
+> **Mới nhất (`v2.8.0`):**
+> - **Tạo 1 Gemini Gem duy nhất tích hợp đủ 30 Skills:** [`gemini-gem/README.md`](gemini-gem/README.md) *(copy 1 Router + upload đúng 4 file Knowledge, không cần gọi rời từng skill)*.
+> - **Web Hub phong cách Soft Neo-Brutalism + Bento Grid:** [`web/index.html`](web/index.html) *(phong cách Google I/O / GDG / Figma / Gumroad)*.
+> - **Báo cáo kiểm chứng & Mở rộng:** [`docs/09_BAO_CAO_KIEM_CHUNG_SKILLS.md`](docs/09_BAO_CAO_KIEM_CHUNG_SKILLS.md) • [`docs/12_BAO_CAO_MO_RONG_DA_NGANH_GIAI_DOAN_1.md`](docs/12_BAO_CAO_MO_RONG_DA_NGANH_GIAI_DOAN_1.md) • [Catalog đa ngành](catalog/CATALOG.md) • [Bản đồ tiên quyết](catalog/PREREQUISITE_MAP.md)
 
 ---
 
@@ -75,7 +77,15 @@ Trước khi tái cấu trúc lên phiên bản hiện tại, dự án đã th�
 | `slide-thuyet-trinh` | Thiết kế dàn ý và mã nguồn slide Marp Markdown 16:9 (Rule of Six + Speaker Notes) | *"Chuyển báo cáo năng lượng mặt trời này thành bộ 6 slide Marp 16:9 ít chữ kèm lời nói."* |
 | `luan-an-nghiencuu` | Cố vấn nghiên cứu KHKT THPT chuẩn ViSEF (Thông tư 84/2026/TT-BGDĐT): giả thuyết, đối chứng, phản biện | *"Giúp em đặt giả thuyết $H_0/H_1$ và thiết kế lô đối chứng cho đề tài than sinh học vỏ trấu."* |
 
-### Chuyển tiếp, Đại cương & Nghiên cứu Đa ngành (Giai đoạn 1 — 8 Skills)
+### Công cụ Học tập Hằng ngày (Cho mọi người dùng — 4 Skills, Content-First)
+| Skill | Phạm vi chính | Ví dụ yêu cầu thực tế |
+| :--- | :--- | :--- |
+| `tao-quiz` | Quiz thông thường cho **mọi người dùng** (Content-First), đủ **3 dạng: trắc nghiệm 4 chọn 1, đúng/sai 4 ý, trả lời ngắn** + web HTML làm bài | *"Dùng `$tao-quiz` tạo quiz đủ 3 dạng từ tài liệu PDF này kèm web HTML làm bài và mẹo nhớ."* |
+| `tao-flashcard` | Thẻ học thuộc Active Recall (1–3–7–14 ngày), web HTML lật thẻ (nền sáng trung tính) & xuất CSV Anki/Quizlet | *"Dùng `$tao-flashcard` tạo 12 thẻ ôn tập kèm web lật thẻ và CSV Anki."* |
+| `thiet-ke-so-do-anh` | Sơ đồ SVG tọa độ sạch, Mermaid đa loại, infographic HTML & prompt tạo ảnh chuẩn nhãn tiếng Việt | *"Dùng `$thiet-ke-so-do-anh` vẽ sơ đồ SVG quá trình quang hợp và prompt ảnh minh họa sạch."* |
+| `lap-lich-nhac-hoc` | Lập lịch ôn thi thực tế (Pomodoro + lặp 1–3–7–14), câu lệnh dán **Gemini Tasks** & file **`.ics`** | *"Dùng `$lap-lich-nhac-hoc` lập lịch 7 ngày ôn cuối kỳ kèm câu nhắc Gemini Tasks và file `.ics`."* |
+
+### Chuyển tiếp, Đại cương, Nghiên cứu & Tư vấn học sinh (10 Skills)
 | Skill | Lớp & Phạm vi chính | Ví dụ yêu cầu thực tế |
 | :--- | :--- | :--- |
 | `chuyen-tiep-dai-hoc` | **Lớp A (Cầu nối):** Ánh xạ syllabus ĐH $\to$ mắt xích THPT, chẩn đoán bằng bằng chứng (không gán nhãn mất gốc), lộ trình bù & transfer check | *"Em vướng tích phân $\sin^2 x$ trước khi vào Giải tích 1, có phải mất gốc cả THPT không?"* |
@@ -94,16 +104,17 @@ Trước khi tái cấu trúc lên phiên bản hiện tại, dự án đã th�
 ## Cấu trúc thư mục
 
 ```text
-skillsGeminiTHPT/
+EduSkills-VN/
 ├── README.md
 ├── AGENTS.md                   # Quy tắc chuẩn repository dành cho coding/teaching agents
 ├── .agent/
 │   └── rules/
 │       └── thpt-pedagogy.md    # Workspace rule về ngôn từ và sư phạm THPT
 ├── LICENSE
-├── skills/                     # 24 skills tự chứa (16 THPT + 8 Đại học & Nghiên cứu Giai đoạn 1)
-│   ├── toan-thpt/ ...          # (16 skills THPT chuẩn 10 mục + Loại A/B/C/D)
-│   └── chuyen-tiep-dai-hoc/ .. # (8 skills Giai đoạn 1 chuẩn 14 mục dùng chung chatbot/workspace)
+├── skills/                     # 30 skills tự chứa (16 THPT + 10 ĐH/NCKH/Tư vấn + 3 Công cụ học tập)
+│   ├── toan-thpt/ ...          # (16 skills THPT chuẩn 10 mục + Loại A/B/C/D + Plain-Vietnamese First)
+│   ├── chuyen-tiep-dai-hoc/ .. # (10 skills ĐH/NCKH/Tư vấn chuẩn 14 mục dùng chung chatbot/workspace)
+│   └── tao-flashcard/ ...      # (3 skills công cụ học tập mới: Flashcard, Sơ đồ ảnh, Lịch học)
 ├── catalog/
 │   ├── skills-catalog.json     # Catalog 4 lớp (16 THPT + 8 GĐ1 + lộ trình planned)
 │   ├── CATALOG.md              # Bảng tổng hợp năng lực, nguồn đã xác minh & trạng thái
@@ -112,7 +123,8 @@ skillsGeminiTHPT/
 ├── templates/
 │   └── university-skill-template/  # Khung khởi tạo 14 mục (nằm ngoài skills/ để không nhiễu CLI)
 ├── scripts/
-│   ├── validate_skills.py      # Kiểm định toàn bộ 24 skills, frontmatter, liên kết & metadata
+│   ├── validate_skills.py      # Kiểm định toàn bộ 30 skills, LF, YAML, liên kết & cổng kiểm chứng
+│   ├── export_gemini_skills.py # Xuất 30 gói ZIP sạch chuẩn Gemini Web UI (dist/gemini-skills/)
 │   ├── validate-dataset.js     # Kiểm định dataset THPT & Giai đoạn 1
 │   ├── run_multidisciplinary_eval.py / score_multidisciplinary_eval.py / aggregate_multidisciplinary_results.py
 │   └── run_gemini_eval.py / score_gemini_eval.py
@@ -131,77 +143,94 @@ skillsGeminiTHPT/
 
 ## Yêu cầu môi trường
 
-- **Để cài đặt bằng `npx skills`:** Node.js **18+** (đi kèm `npm` / `npx`).
-- **Để chạy script kiểm định cục bộ (`scripts/validate_skills.py`):** Python **3.9+** và thư viện `PyYAML` (`pip install pyyaml`).
+- **Để cài đặt bằng `npx skills`:** Node.js **18+** (đi kèm `npm` / `npx`), hoạt động đồng nhất trên Windows, macOS và Linux.
+- **Để chạy script kiểm định / xuất gói Gemini ZIP (`scripts/`):** Python **3.9+** và thư viện `PyYAML` (`pip install pyyaml`).
 
 ---
 
-## Cài đặt bằng `npx skills`
+## Cài đặt đa nền tảng (Windows / macOS / Linux)
 
-> Lưu ý: Hãy chạy lệnh cài đặt khi đang đứng tại **thư mục gốc của dự án đích** (nằm ngoài cây nguồn nếu thử nghiệm từ thư mục local). Khi chạy với `--agent codex` (không gắn `--global`), CLI `skills` (`v1.9.0`) sẽ cài kỹ năng theo phạm vi dự án vào thư mục **`.agents/skills/<ten-skill>/`** (thư mục universal dùng chung cho Codex và các agent tương thích).
+> Lưu ý: Hãy chạy lệnh cài đặt khi đang đứng tại **thư mục gốc dự án đích** (không cài đè vào chính thư mục nguồn). Không hardcode đường dẫn máy cá nhân; ưu tiên nguồn GitHub `Wothing0406/EduSkills-VN` hoặc đường dẫn tương đối `.` sau khi clone repo.
 
-### 1. Kiểm tra danh sách skills từ nguồn
+### 1. Xem danh sách 30 skills trước khi cài
 
-Từ thư mục local:
+Từ GitHub (khuyến nghị trên mọi máy):
 ```bash
-npx skills add "C:\Users\QuangDev\.gemini\config\projects\skillsGeminiTHPT" --list
+npx skills add Wothing0406/EduSkills-VN --list
 ```
 
-Hoặc trên macOS/Linux (thay `<SOURCE_PATH>` bằng đường dẫn tuyệt đối tới thư mục repo đã clone):
+Từ thư mục local đã clone (`cd EduSkills-VN`):
 ```bash
-npx skills add "<SOURCE_PATH>" --list
+npx skills add . --list
 ```
 
-Từ GitHub (`Wothing0406/EduSkills-VN`):
+### 2. Cài theo dự án (Project-level) — Tự nhận diện agent hoặc chọn agent cụ thể
+
+- **Tự động nhận diện agent (khuyến nghị, hỗ trợ mọi công cụ tương thích `npx skills`):**
+  ```bash
+  npx skills add Wothing0406/EduSkills-VN --skill "*" --copy -y
+  ```
+- **Cài riêng cho Gemini CLI:**
+  ```bash
+  npx skills add Wothing0406/EduSkills-VN --skill "*" --agent gemini-cli --copy -y
+  ```
+- **Cài riêng cho Codex:**
+  ```bash
+  npx skills add Wothing0406/EduSkills-VN --skill "*" --agent codex --copy -y
+  ```
+- **Cài lẻ 1 skill bất kỳ** (kèm đầy đủ `references/` tự chứa):
+  ```bash
+  npx skills add Wothing0406/EduSkills-VN --skill toan-thpt --copy -y
+  ```
+- **Dùng nhanh không cần cài vĩnh viễn (`npx skills use`, CLI `skills@1.12+`):**
+  ```bash
+  npx skills use Wothing0406/EduSkills-VN@toan-thpt
+  ```
+
+### 3. Tạo 1 Gemini Gem duy nhất chứa đủ 30 Skills (Khuyến nghị nhất!)
+
+Thay vì tải rời từng file hoặc gọi thủ công từng skill, dùng sẵn gói **[`gemini-gem/`](gemini-gem/README.md)**:
+1. Mở Gemini → **Explore Gems → New Gem**.
+2. Dán nội dung [`gemini-gem/GEM_INSTRUCTIONS.md`](gemini-gem/GEM_INSTRUCTIONS.md) *(Master Router tự chọn skill, Content-First, chống AI Slop)* vào ô *Instructions*.
+3. Tải lên đúng **4 tệp Knowledge** (`01_THPT_KHTN.md`, `02_THPT_KHXH_NgonNgu_CongNghe.md`, `03_MetaTools_And_StudyApps.md`, `04_University_Research_Counseling.md` — tổng 29/30 skills, nằm gọn dưới giới hạn 10 file).
+
+Tái tạo gói Gem bất kỳ lúc nào sau khi sửa skill:
 ```bash
-npx skills add "Wothing0406/EduSkills-VN" --list
+python scripts/build_gemini_gem.py
 ```
 
-### 2. Cài theo dự án (Project-level) cho Codex
+### 4. Nạp thủ công từng skill lên Gemini Web UI (Tùy chọn)
 
-- **Cài toàn bộ 26 skills** (`16` THPT + `8` ĐH/NCKH GĐ1 + `2` Tư vấn học sinh — chọn đúng `--agent codex`, không dùng `--all` nếu chỉ muốn cài cho Codex):
-  ```bash
-  npx skills add "<SOURCE_PATH>" --skill "*" --agent codex --copy --yes
-  ```
-  Hoặc từ GitHub:
-  ```bash
-  npx skills add "Wothing0406/EduSkills-VN" --skill "*" --agent codex --copy --yes
-  ```
+Nếu bạn tải skill lên **Gemini Web UI** (`Customize > Skills > Upload`), **KHÔNG nén toàn bộ repository** (dễ lỗi lồng thư mục, dính `agents/openai.yaml` hoặc lệch ký tự xuống dòng CRLF). Hãy xuất gói ZIP chuẩn cho từng skill (chuẩn UTF-8 no BOM, xuống dòng LF `\n`, gốc `<ten-skill>/SKILL.md` + `references/`):
 
-- **Cài riêng một skill** (ví dụ `giai-tich-dai-hoc` hoặc `toan-thpt`, kèm sẵn toàn bộ `references/` và `agents/openai.yaml` tự chứa):
-  ```bash
-  npx skills add "<SOURCE_PATH>" --skill giai-tich-dai-hoc --agent codex --copy --yes
-  ```
-  Hoặc từ GitHub:
-  ```bash
-  npx skills add "Wothing0406/EduSkills-VN" --skill toan-thpt --agent codex --copy --yes
-  ```
+```bash
+python scripts/export_gemini_skills.py
+# Kết quả: dist/gemini-skills/<ten-skill>.zip (30 gói ZIP sạch sẵn sàng upload)
+```
 
-### 3. Cài Global (User-level) vs Cài theo Dự án
+Hoặc trên bất kỳ chatbot thuần nào (Gemini, ChatGPT, Claude), bạn chỉ cần sao chép toàn bộ nội dung **1 tệp** `skills/<ten-skill>/SKILL.md` dán vào cuộc trò chuyện — mỗi file đều tự chứa đủ quy trình, kiến thức cốt lõi và cổng kiểm chứng 3 tầng.
 
-- **Cài theo dự án (mặc định, khuyến nghị cho từng workspace):** Bỏ cờ `--global`; skills được lưu trong `.agents/skills/` ngay tại dự án đích để không ảnh hưởng toàn máy.
+### 4. Cài Global (User-level) vs Cài theo Dự án
+
+- **Cài theo dự án (mặc định, khuyến nghị):** Bỏ cờ `--global`; skills được lưu cục bộ trong dự án đích.
 - **Cài Global (dùng chung mọi dự án của user hiện tại):** Thêm cờ `--global` (viết tắt `-g`):
   ```bash
-  npx skills add "<SOURCE_PATH>" --skill "*" --agent codex --copy --global --yes
+  npx skills add Wothing0406/EduSkills-VN --skill "*" --copy --global -y
   ```
 
-### 4. Kiểm tra các skills đã cài
+### 5. Kiểm tra các skills đã cài
 
-- Xem danh sách skills đang cài trong dự án hiện tại:
-  ```bash
-  npx skills list
-  ```
-- Xem danh sách skills đang cài ở phạm vi global:
-  ```bash
-  npx skills list --global
-  ```
+```bash
+npx skills list            # Trong dự án hiện tại
+npx skills list --global   # Toàn bộ user hiện tại
+```
 
 ---
 
 ## Quy tắc Workspace & Kiểm định chất lượng bộ Skills
 
 - **Quy tắc sư phạm & bảo trì repo:** Xem [AGENTS.md](AGENTS.md) và quy tắc workspace tại [.agent/rules/thpt-pedagogy.md](.agent/rules/thpt-pedagogy.md).
-- **Kiểm tra cấu trúc & tính tự chứa của 26 skills:**
+- **Kiểm tra cấu trúc & tính tự chứa của 30 skills:**
   ```bash
   python scripts/validate_skills.py
   ```

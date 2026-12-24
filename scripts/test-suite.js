@@ -604,11 +604,11 @@ async function main() {
         const cat = JSON.parse(fs.readFileSync(catPath, 'utf-8'));
         const skillsDir = path.join(__dirname, '..', 'skills');
         const realFolders = fs.readdirSync(skillsDir).filter(d => fs.statSync(path.join(skillsDir, d)).isDirectory());
-        assert.strictEqual(realFolders.length, 26, `Kỳ vọng đúng 26 thư mục skill thật trong skills/, nhận ${realFolders.length}`);
+        assert.strictEqual(realFolders.length, 30, `Kỳ vọng đúng 30 thư mục skill thật trong skills/, nhận ${realFolders.length}`);
 
         const implementedInCat = cat.skills.filter(s => s.skill_folder_created === true);
         const plannedInCat = cat.skills.filter(s => s.skill_folder_created === false);
-        assert.strictEqual(implementedInCat.length, 26);
+        assert.strictEqual(implementedInCat.length, 30);
         assert.ok(plannedInCat.length >= 8, 'Catalog phải ghi rõ lộ trình planned GĐ2');
         for (const s of implementedInCat) {
             assert.ok(fs.existsSync(path.join(skillsDir, s.name, 'SKILL.md')), `Thiếu SKILL.md cho ${s.name}`);
@@ -634,6 +634,21 @@ async function main() {
         assert.ok(graph.edges.some(e => e.from === 'toan-thpt' && e.to === 'chuyen-tiep-dai-hoc'));
         assert.ok(graph.edges.some(e => e.from === 'chuyen-tiep-dai-hoc' && e.to === 'giai-tich-dai-hoc'));
         assert.ok(fs.existsSync(path.join(__dirname, '..', 'templates', 'university-skill-template', 'SKILL.md')));
+    });
+
+    runTest('Suite 6', '4 skills công cụ học tập (tao-quiz, Flashcard, Sơ đồ ảnh, Lịch học) & tao-quiz-bgd đề THPT đều đủ 3 dạng câu + UI hoàn chỉnh', () => {
+        assert.strictEqual(report.studyToolsScanned, 4, `Kỳ vọng 4 skills công cụ học tập, nhận ${report.studyToolsScanned}`);
+        assert.strictEqual(report.studyToolsValidCount, 4, `Kỳ vọng 4/4 hợp lệ, nhận ${report.studyToolsValidCount}`);
+        const bgdTxt = fs.readFileSync(path.join(__dirname, '..', 'skills', 'tao-quiz-bgd', 'SKILL.md'), 'utf-8');
+        assert.ok(bgdTxt.includes('tf4') && bgdTxt.includes('mcq') && bgdTxt.includes('short') && bgdTxt.includes('TF_SCALE') && bgdTxt.includes('gradeAll()'), 'tao-quiz-bgd thiếu đủ 3 dạng câu hoặc thang lũy tiến QĐ 764');
+        const qzTxt = fs.readFileSync(path.join(__dirname, '..', 'skills', 'tao-quiz', 'SKILL.md'), 'utf-8');
+        assert.ok(qzTxt.includes('tf4') && qzTxt.includes('mcq') && qzTxt.includes('short') && qzTxt.includes('Content-First') && qzTxt.includes('gradeAll()'), 'tao-quiz thiếu đủ 3 dạng câu hoặc Content-First');
+        const fcTxt = fs.readFileSync(path.join(__dirname, '..', 'skills', 'tao-flashcard', 'SKILL.md'), 'utf-8');
+        assert.ok(fcTxt.includes('exportCSV()') && fcTxt.includes('toggleMissed()'), 'tao-flashcard thiếu lật thẻ/CSV Anki');
+        const dgTxt = fs.readFileSync(path.join(__dirname, '..', 'skills', 'thiet-ke-so-do-anh', 'SKILL.md'), 'utf-8');
+        assert.ok(dgTxt.includes('<svg') && dgTxt.includes('NO text labels'), 'thiet-ke-so-do-anh thiếu SVG hoặc prompt ảnh');
+        const plTxt = fs.readFileSync(path.join(__dirname, '..', 'skills', 'lap-lich-nhac-hoc', 'SKILL.md'), 'utf-8');
+        assert.ok(plTxt.includes('BEGIN:VCALENDAR') && plTxt.includes('Asia/Ho_Chi_Minh') && plTxt.includes('Gemini'), 'lap-lich-nhac-hoc thiếu .ics hoặc Gemini Tasks');
     });
 
     console.log('\n================================================================================');

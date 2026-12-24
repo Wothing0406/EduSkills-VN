@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tạo Quiz Thông Thường"
+  short_description: "Quiz Content-First đủ 3 dạng cho mọi người dùng và HTML"
+  default_prompt: "Hãy dùng $tao-quiz để tạo bộ quiz đủ 3 dạng (trắc nghiệm, đúng/sai, trả lời ngắn) từ tài liệu của tôi."

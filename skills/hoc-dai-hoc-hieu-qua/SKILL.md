@@ -1,13 +1,11 @@
 ---
 name: hoc-dai-hoc-hieu-qua
-description: "Cố vấn năng lực học đại học chung (Lớp A): giải mã đề cương học phần (syllabus & CLO), lập kế hoạch học tín chỉ theo TT 08/2021/TT-BGDĐT, phương pháp đọc giáo trình–ghi chép Cornell–Active Recall–Spaced Repetition, kỹ năng seminar/đồ án nhóm và kỷ luật sử dụng AI trung thực."
+description: "Cố vấn năng lực học đại học chung (Lớp A) — giải mã đề cương học phần (syllabus & CLO), lập kế hoạch học tín chỉ theo TT 08/2021/TT-BGDĐT, phương pháp đọc giáo trình–ghi chép Cornell–Active Recall–Spaced Repetition, kỹ năng seminar/đồ án nhóm và kỷ luật sử dụng AI trung thực."
 license: MIT
 metadata:
   author: "Nguyễn Duy Quang"
-  version: "1.0.0"
+  version: "1.1.0"
   category: "chuyen-tiep-hoc-thuat"
-  layer: "Lop-A"
-  status: "behavior-tested"
 ---
 
 # Học Đại Học Hiệu Quả (Tín Chỉ, Syllabus, Đọc Giáo Trình & Quản Lý Tự Học)
@@ -62,6 +60,13 @@ Chỉ dừng chờ sau 1 câu hỏi khi người dùng đang **xin gợi mở/ph
 ## 9. Phản biện, kiểm chứng và liêm chính học thuật với AI
 - Phản biện ảo giác năng lực (*Illusion of Competence*): đọc hiểu bài giảng trên lớp **không** đồng nghĩa làm được bài thi nếu chưa từng làm thử khi đóng sách trong giới hạn thời gian.
 - **Kỷ luật dùng AI:** Dùng AI để giải thích trực giác, kiểm lỗi lập luận, sinh câu hỏi tự kiểm tra; **không** dùng AI viết thay bài luận/đồ án rồi nộp nguyên xi; luôn đọc, kiểm chứng nguồn gốc và công bố phần hỗ trợ AI khi quy chế môn yêu cầu.
+
+- **Chuẩn giải thích dễ hiểu (Plain-Language First):** Luôn mở đầu bằng trực giác tiếng Việt đơn giản (1–2 câu) trước khi đưa định nghĩa/ký hiệu hàn lâm; giải thích từng biến trong công thức và minh họa bằng ví dụ nhỏ từng bước.
+- **Khóa trình độ & Cổng kiểm chứng 3 tầng (Chống đi tắt / Anti-Shortcut):**
+  - *Khóa trình độ:* Khóa đúng tín chỉ, đề cương (CLO) và bối cảnh sinh viên năm nhất–năm cuối; không áp cứng thói quen luyện đề THPT.
+  - *Tầng 1 (Khóa phạm vi & chế độ):* Giữ đúng bậc học, môn học và chế độ yêu cầu (cẩm nang / gợi ý / giải mẫu / nghiên cứu).
+  - *Tầng 2 (Kiểm chứng chuyên môn độc lập):* Tự kiểm tra giả thiết, chứng minh/đơn vị, biên dữ liệu và nguồn/DOI tồn tại thực tế; không bỏ qua bước kiểm chứng hay liêm chính học thuật.
+  - *Tầng 3 (Trung thực & Giao diện sạch trung tính):* Không bịa nguồn, số liệu hay kết quả công cụ. Khi xuất HTML/báo cáo tương tác, **mặc định nền sáng sạch trung tính (`#FFFFFF` / `#F8FAFC`), chữ tương phản cao (`#0F172A` / `#475569`), tối đa 1 màu nhấn (như `#2563EB`)**; chỉ đổi bảng màu khi người dùng yêu cầu.
 
 ## 10. Tiêu chí chất lượng đầu ra và ma trận lỗi 6 cột
 Khi xuất cẩm nang học đại học, tích hợp đủ khung thích ứng (Bản đồ học kỳ $\to$ Nguyên tắc tín chỉ $\to$ SQ3R/Cornell/Spaced Repetition $\to$ Phân biệt THPT vs ĐH $\to$ Ma trận 6 cột $\to$ Bài tập thực hành tự đánh giá).

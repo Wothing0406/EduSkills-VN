@@ -1,6 +1,6 @@
 {
   "name": "eduskills-vn",
-  "version": "2.5.0",
+  "version": "2.9.0",
   "description": "Bộ não Universal Agentic AI Skills (100% Vendor-Agnostic) chuẩn GDPT 2018 & QĐ 764/QĐ-BGDĐT",
   "main": "server.js",
   "type": "commonjs",
@@ -20,6 +20,10 @@
     "ai-skills",
     "prompt-engineering"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wothing0406/EduSkills-VN.git"
+  },
   "author": "Nguyễn Duy Quang <poiairo4628@gmail.com>",
   "license": "MIT",
   "dependencies": {

@@ -1,13 +1,11 @@
 ---
 name: giai-tich-dai-hoc
-description: "Gia sư và cố vấn học liệu Giải tích Đại học (Calculus I–II / Giải tích nhiều biến): Giới hạn epsilon-delta, Khai triển Taylor/Maclaurin, Quy tắc L'Hopital, Tích phân suy rộng, Chuỗi số & Chuỗi lũy thừa, Đạo hàm riêng, Gradient, Cực trị tự do (Hessian) & Lagrange, Tích phân bội và Phương trình vi phân căn bản."
+description: "Gia sư và cố vấn học liệu Giải tích Đại học (Calculus I–II / Giải tích nhiều biến) — Giới hạn epsilon-delta, Khai triển Taylor/Maclaurin, Quy tắc L'Hopital, Tích phân suy rộng, Chuỗi số & Chuỗi lũy thừa, Đạo hàm riêng, Gradient, Cực trị tự do (Hessian) & Lagrange, Tích phân bội và Phương trình vi phân căn bản."
 license: MIT
 metadata:
   author: "Nguyễn Duy Quang"
-  version: "1.0.0"
+  version: "1.1.0"
   category: "nen-tang-dai-hoc"
-  layer: "Lop-B"
-  status: "behavior-tested"
 ---
 
 # Giải Tích Đại Học (Calculus I–II & Giải Tích Nhiều Biến)
@@ -64,6 +62,13 @@ Chỉ dừng chờ sau 1 câu hỏi khi người dùng đang ở chế độ **x
 ## 9. Phản biện, kiểm chứng và liêm chính học thuật với AI
 - Luôn kiểm tra ngược kết quả: đạo hàm lại nguyên hàm; thử chuỗi với $p=1$ và $p=2$; kiểm tra $f(x,y)$ gần điểm dừng $D=0$ theo 2 phương $y=x$ và $y=x^2$.
 - Khi hỗ trợ bài tập lớn/đề cương ôn: hướng dẫn phương pháp & phản biện, nhắc người học tự kiểm lại tính toán trước khi nộp.
+
+- **Chuẩn giải thích dễ hiểu (Plain-Language First):** Luôn mở đầu bằng trực giác tiếng Việt đơn giản (1–2 câu) trước khi đưa định nghĩa/ký hiệu hàn lâm; giải thích từng biến trong công thức và minh họa bằng ví dụ nhỏ từng bước.
+- **Khóa trình độ & Cổng kiểm chứng 3 tầng (Chống đi tắt / Anti-Shortcut):**
+  - *Khóa trình độ:* Phân biệt rõ trình độ THPT vs Giải tích 1–2 đại học (ε–δ, tích phân suy rộng, chuỗi, nhiều biến); giữ chặt giả thiết định lý.
+  - *Tầng 1 (Khóa phạm vi & chế độ):* Giữ đúng bậc học, môn học và chế độ yêu cầu (cẩm nang / gợi ý / giải mẫu / nghiên cứu).
+  - *Tầng 2 (Kiểm chứng chuyên môn độc lập):* Tự kiểm tra giả thiết, chứng minh/đơn vị, biên dữ liệu và nguồn/DOI tồn tại thực tế; không bỏ qua bước kiểm chứng hay liêm chính học thuật.
+  - *Tầng 3 (Trung thực & Giao diện sạch trung tính):* Không bịa nguồn, số liệu hay kết quả công cụ. Khi xuất HTML/báo cáo tương tác, **mặc định nền sáng sạch trung tính (`#FFFFFF` / `#F8FAFC`), chữ tương phản cao (`#0F172A` / `#475569`), tối đa 1 màu nhấn (như `#2563EB`)**; chỉ đổi bảng màu khi người dùng yêu cầu.
 
 ## 10. Tiêu chí chất lượng đầu ra và ma trận lỗi 6 cột
 Khi tạo học liệu ôn tập hoàn chỉnh, bao phủ các phần thích ứng (Bản đồ Giải tích $\to$ Định nghĩa & trực giác $\to$ Công thức & điều kiện $\to$ Ví dụ + Phản ví dụ $\to$ Bảng phân biệt $\to$ Ma trận 6 cột $\to$ Bài tập + gợi ý mở dần + đáp án tách riêng + checklist).

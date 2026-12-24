@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduSkills-VN 🍵 • Hỗ trợ học tập THPT & Trích xuất đề bài</title>
+  <title>EduSkills-VN • Hỗ trợ học tập THPT & Trích xuất đề bài</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -23,28 +23,28 @@
 
   <style>
     :root {
-      --bg-cream: #F7F9F6;
+      --bg-canvas: #F4F4F0;
       --bg-card: #FFFFFF;
-      --bg-matcha-subtle: #EEF4EF;
-      --bg-matcha-light: #DFECE2;
+      --bg-surface-subtle: #F1F5F9;
+      --bg-surface-muted: #E2E8F0;
       
-      --matcha-primary: #385E47;
-      --matcha-dark: #22382B;
-      --matcha-accent: #588B69;
-      --matcha-leaf: #7DAA8B;
+      --brand-primary: #3B82F6;
+      --brand-dark: #18181B;
+      --brand-accent: #2563EB;
+      --brand-secondary: #52525B;
       
-      --honey-warm: #E29578;
-      --honey-light: #FFDDD2;
-      --strawberry-milk: #F7CAD0;
+      --accent-muted: #18181B;
+      --accent-subtle: #FEF08A;
+      --border-strong: #E2E8F0;
       
-      --text-main: #1D2D24;
-      --text-muted: #5C7164;
-      --text-light: #8E9F94;
-      --border-color: #E2EAE4;
-      --border-focus: #588B69;
+      --text-main: #18181B;
+      --text-muted: #3F3F46;
+      --text-light: #71717A;
+      --border-color: #18181B;
+      --border-focus: #2563EB;
       
-      --shadow-soft: 0 8px 30px rgba(56, 94, 71, 0.06);
-      --shadow-hover: 0 12px 36px rgba(56, 94, 71, 0.12);
+      --shadow-soft: 4px 4px 0 #18181B;
+      --shadow-hover: 6px 6px 0 #18181B;
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 24px;
@@ -57,8 +57,8 @@
     }
 
     body {
-      font-family: 'Quicksand', sans-serif;
-      background-color: var(--bg-cream);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
@@ -95,10 +95,10 @@
     }
 
     .brand-title-group h1 {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 1.25rem;
       font-weight: 800;
-      color: var(--matcha-dark);
+      color: var(--brand-dark);
       letter-spacing: -0.3px;
       line-height: 1.1;
     }
@@ -106,12 +106,12 @@
     .brand-title-group p {
       font-size: 0.76rem;
       font-weight: 700;
-      color: var(--matcha-accent);
+      color: var(--brand-accent);
     }
 
     .version-tag {
-      background: var(--honey-light);
-      color: #9C4221;
+      background: var(--accent-subtle);
+      color: #18181B;
       font-size: 0.7rem;
       font-weight: 800;
       padding: 2px 8px;
@@ -131,7 +131,7 @@
       border: 1.5px solid transparent;
       padding: 8px 14px;
       border-radius: var(--radius-md);
-      font-family: 'Quicksand', sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       font-size: 0.86rem;
       font-weight: 700;
       color: var(--text-muted);
@@ -143,24 +143,24 @@
     }
 
     .nav-tab-btn:hover {
-      background: var(--bg-matcha-subtle);
-      color: var(--matcha-primary);
+      background: var(--bg-surface-subtle);
+      color: var(--brand-primary);
     }
 
     .nav-tab-btn.active {
-      background: var(--matcha-primary);
+      background: var(--brand-primary);
       color: white;
-      border-color: var(--matcha-primary);
-      box-shadow: 0 4px 12px rgba(56, 94, 71, 0.2);
+      border-color: var(--brand-primary);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
     }
 
     .btn-guide-pill {
-      background: var(--honey-light);
-      border: 1.5px solid var(--honey-warm);
-      color: #9C4221;
+      background: var(--accent-subtle);
+      border: 1.5px solid var(--accent-muted);
+      color: #18181B;
       padding: 8px 14px;
       border-radius: var(--radius-md);
-      font-family: 'Quicksand', sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
@@ -171,7 +171,7 @@
     }
 
     .btn-guide-pill:hover {
-      background: #FFCAB9;
+      background: #FDE047;
       transform: translateY(-2px);
     }
 
@@ -221,17 +221,17 @@
       left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--matcha-leaf);
+      color: var(--brand-secondary);
       font-size: 0.95rem;
     }
 
     .search-input-cute {
       width: 100%;
       padding: 10px 14px 10px 40px;
-      background: var(--bg-cream);
+      background: var(--bg-canvas);
       border: 1.5px solid var(--border-color);
       border-radius: var(--radius-md);
-      font-family: 'Quicksand', sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--text-main);
@@ -240,9 +240,9 @@
     }
 
     .search-input-cute:focus {
-      border-color: var(--matcha-primary);
+      border-color: var(--brand-primary);
       background: white;
-      box-shadow: 0 0 0 3px rgba(88, 139, 105, 0.15);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
     }
 
     /* Category Pills - Clean Wrapping, zero ugly scrollbar */
@@ -261,11 +261,11 @@
     }
 
     .pill-btn {
-      background: var(--bg-cream);
+      background: var(--bg-canvas);
       border: 1px solid var(--border-color);
       border-radius: 20px;
       padding: 5px 12px;
-      font-family: 'Quicksand', sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-muted);
@@ -275,14 +275,14 @@
     }
 
     .pill-btn:hover {
-      background: var(--bg-matcha-subtle);
-      color: var(--matcha-primary);
+      background: var(--bg-surface-subtle);
+      color: var(--brand-primary);
     }
 
     .pill-btn.active {
-      background: var(--matcha-primary);
+      background: var(--brand-primary);
       color: white;
-      border-color: var(--matcha-primary);
+      border-color: var(--brand-primary);
     }
 
     /* Skills Scrollable List */
@@ -304,7 +304,7 @@
     }
 
     .skill-card-item {
-      background: var(--bg-cream);
+      background: var(--bg-canvas);
       border: 1.5px solid transparent;
       border-radius: var(--radius-md);
       padding: 12px 14px;
@@ -317,29 +317,29 @@
     }
 
     .skill-card-item:hover {
-      background: var(--bg-matcha-subtle);
-      border-color: var(--matcha-leaf);
+      background: var(--bg-surface-subtle);
+      border-color: var(--brand-secondary);
       transform: translateX(3px);
     }
 
     .skill-card-item.active {
       background: white;
-      border-color: var(--matcha-primary);
-      box-shadow: 0 4px 16px rgba(56, 94, 71, 0.1);
+      border-color: var(--brand-primary);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
     }
 
     .skill-card-info h4 {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 0.94rem;
       font-weight: 700;
-      color: var(--matcha-dark);
+      color: var(--brand-dark);
       margin-bottom: 2px;
     }
 
     .skill-card-info p {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.76rem;
-      color: var(--honey-warm);
+      color: var(--accent-muted);
       font-weight: 600;
     }
 
@@ -351,7 +351,7 @@
       white-space: nowrap;
     }
 
-    .badge-science { background: #E8F5E9; color: #2E7D32; }
+    .badge-science { background: #EFF6FF; color: #1D4ED8; }
     .badge-social { background: #EDE7F6; color: #512DA8; }
     .badge-tech { background: #E1F5FE; color: #0288D1; }
     .badge-meta { background: #FFF3E0; color: #E65100; }
@@ -376,8 +376,8 @@
     .btn-back-catalog {
       background: none;
       border: none;
-      color: var(--matcha-accent);
-      font-family: 'Quicksand', sans-serif;
+      color: var(--brand-accent);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
@@ -389,7 +389,7 @@
     }
 
     .btn-back-catalog:hover {
-      background: var(--bg-matcha-subtle);
+      background: var(--bg-surface-subtle);
     }
 
     .badge-tag-aas {
@@ -402,10 +402,10 @@
     }
 
     .workstation-title {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 2rem;
       font-weight: 800;
-      color: var(--matcha-dark);
+      color: var(--brand-dark);
       letter-spacing: -0.5px;
       margin-bottom: 8px;
       display: flex;
@@ -436,7 +436,7 @@
     .btn-aas {
       padding: 9px 16px;
       border-radius: var(--radius-md);
-      font-family: 'Quicksand', sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
@@ -448,14 +448,14 @@
     }
 
     .btn-primary-aas {
-      background: var(--matcha-primary);
+      background: var(--brand-primary);
       color: white;
-      border: 1.5px solid var(--matcha-primary);
+      border: 1.5px solid var(--brand-primary);
     }
 
     .btn-primary-aas:hover {
-      background: var(--matcha-dark);
-      border-color: var(--matcha-dark);
+      background: var(--brand-dark);
+      border-color: var(--brand-dark);
       transform: translateY(-2px);
     }
 
@@ -466,24 +466,24 @@
     }
 
     .btn-outline-aas:hover {
-      background: var(--bg-matcha-subtle);
-      border-color: var(--matcha-leaf);
+      background: var(--bg-surface-subtle);
+      border-color: var(--brand-secondary);
     }
 
     .btn-honey-aas {
-      background: var(--honey-light);
-      border: 1.5px solid var(--honey-warm);
-      color: #9C4221;
+      background: var(--accent-subtle);
+      border: 1.5px solid var(--accent-muted);
+      color: #18181B;
     }
 
     .btn-honey-aas:hover {
-      background: #FFCAB9;
+      background: #FDE047;
     }
 
     /* SMART DROPZONE & MATH OCR SECTION */
     .smart-upload-container {
       background: #FAFBF9;
-      border: 2px dashed var(--matcha-leaf);
+      border: 2px dashed var(--brand-secondary);
       border-radius: var(--radius-lg);
       padding: 22px;
       margin-bottom: 28px;
@@ -491,8 +491,8 @@
     }
 
     .smart-upload-container.drag-over {
-      background: #E8F5E9;
-      border-color: var(--matcha-primary);
+      background: #EFF6FF;
+      border-color: var(--brand-primary);
     }
 
     .upload-top-header {
@@ -505,10 +505,10 @@
     }
 
     .upload-title {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 1.1rem;
       font-weight: 800;
-      color: var(--matcha-dark);
+      color: var(--brand-dark);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -529,8 +529,8 @@
     }
 
     .upload-drop-area:hover {
-      border-color: var(--matcha-primary);
-      background: var(--bg-matcha-subtle);
+      border-color: var(--brand-primary);
+      background: var(--bg-surface-subtle);
     }
 
     .skill-sync-banner {
@@ -538,7 +538,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--bg-matcha-subtle);
+      background: var(--bg-surface-subtle);
       border: 1.5px solid #C8E6C9;
       border-radius: var(--radius-sm);
       padding: 9px 15px;
@@ -552,7 +552,7 @@
       gap: 9px;
       font-size: 0.84rem;
       font-weight: 700;
-      color: var(--matcha-dark);
+      color: var(--brand-dark);
     }
 
     .sync-dot {
@@ -574,7 +574,7 @@
     .sync-badge {
       font-size: 0.76rem;
       font-weight: 800;
-      color: var(--matcha-primary);
+      color: var(--brand-primary);
       background: white;
       border: 1px solid #C8E6C9;
       padding: 4px 12px;
@@ -596,7 +596,7 @@
     .btn-demo-subject {
       background: white;
       border: 1px solid #C8E6C9;
-      color: #2E7D32;
+      color: #1D4ED8;
       padding: 5px 12px;
       border-radius: 16px;
       font-size: 0.78rem;
@@ -609,7 +609,7 @@
     }
 
     .btn-demo-subject:hover {
-      background: #E8F5E9;
+      background: #EFF6FF;
       transform: translateY(-1px);
     }
 
@@ -671,12 +671,12 @@
     }
 
     .btn-verify-math {
-      background: #2E7D32;
+      background: #1D4ED8;
       color: white;
       border: none;
       padding: 8px 16px;
       border-radius: var(--radius-sm);
-      font-family: 'Quicksand', sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       font-weight: 700;
       font-size: 0.85rem;
       cursor: pointer;
@@ -697,7 +697,7 @@
       border: 1.5px solid #FFCDD2;
       padding: 8px 14px;
       border-radius: var(--radius-sm);
-      font-family: 'Quicksand', sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       font-weight: 700;
       font-size: 0.82rem;
       cursor: pointer;
@@ -735,13 +735,13 @@
     }
 
     .tier-pill-card:hover {
-      border-color: var(--matcha-primary);
-      background: var(--bg-matcha-subtle);
+      border-color: var(--brand-primary);
+      background: var(--bg-surface-subtle);
     }
 
     .tier-pill-card.active {
-      border-color: var(--matcha-primary);
-      background: #E8F5E9;
+      border-color: var(--brand-primary);
+      background: #EFF6FF;
       box-shadow: 0 4px 12px rgba(56, 142, 60, 0.15);
     }
 
@@ -763,8 +763,8 @@
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 10px;
-      background: var(--bg-matcha-light);
-      color: var(--matcha-dark);
+      background: var(--bg-surface-muted);
+      color: var(--brand-dark);
     }
 
     .tier-desc {
@@ -796,15 +796,15 @@
     }
 
     .btn-context-pill:hover {
-      border-color: var(--matcha-primary);
-      background: var(--bg-cream);
+      border-color: var(--brand-primary);
+      background: var(--bg-canvas);
     }
 
     .btn-context-pill.active {
-      background: var(--matcha-primary);
+      background: var(--brand-primary);
       color: white;
-      border-color: var(--matcha-primary);
-      box-shadow: 0 2px 8px rgba(56, 94, 71, 0.2);
+      border-color: var(--brand-primary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
     }
 
     /* Prompt Export Modes Switcher */
@@ -835,7 +835,7 @@
     }
 
     .btn-prompt-mode.active {
-      background: var(--matcha-primary);
+      background: var(--brand-primary);
       color: white;
       box-shadow: 0 2px 6px rgba(0,0,0,0.3);
     }
@@ -848,11 +848,11 @@
     /* 5-Part Modern Prompt Builder Card */
     .prompt-builder-card {
       background: #FAFCF9;
-      border: 2px solid var(--matcha-leaf);
+      border: 2px solid var(--brand-secondary);
       border-radius: var(--radius-lg);
       padding: 24px;
       margin-bottom: 28px;
-      box-shadow: 0 4px 20px rgba(56, 94, 71, 0.05);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
     }
 
     .builder-header {
@@ -865,10 +865,10 @@
     }
 
     .builder-title {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 1.15rem;
       font-weight: 800;
-      color: var(--matcha-dark);
+      color: var(--brand-dark);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -896,7 +896,7 @@
     .builder-label {
       font-size: 0.82rem;
       font-weight: 800;
-      color: var(--matcha-primary);
+      color: var(--brand-primary);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       display: flex;
@@ -910,7 +910,7 @@
       background: white;
       border: 1.5px solid var(--border-color);
       border-radius: var(--radius-sm);
-      font-family: 'Quicksand', sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       font-size: 0.86rem;
       font-weight: 600;
       color: var(--text-main);
@@ -919,7 +919,7 @@
     }
 
     .builder-input:focus, .builder-select:focus, .builder-textarea:focus {
-      border-color: var(--matcha-primary);
+      border-color: var(--brand-primary);
       box-shadow: 0 0 0 3px rgba(88, 139, 105, 0.12);
     }
 
@@ -940,7 +940,7 @@
 
     /* Specific Textbook Citation Box */
     .specific-book-box {
-      background: #E8F5E9;
+      background: #EFF6FF;
       border: 1.5px solid #81C784;
       border-radius: var(--radius-md);
       padding: 14px 18px;
@@ -991,7 +991,7 @@
     }
 
     .toggle-item input[type="checkbox"] {
-      accent-color: var(--matcha-primary);
+      accent-color: var(--brand-primary);
       width: 16px;
       height: 16px;
       cursor: pointer;
@@ -1022,7 +1022,7 @@
     }
 
     .live-code-area {
-      color: #E8F5E9;
+      color: #EFF6FF;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.82rem;
       white-space: pre-wrap;
@@ -1061,7 +1061,7 @@
       position: absolute;
       top: 20px;
       right: 20px;
-      background: var(--bg-cream);
+      background: var(--bg-canvas);
       border: 1px solid var(--border-color);
       width: 36px;
       height: 36px;
@@ -1080,7 +1080,7 @@
     }
 
     .guide-step-card {
-      background: var(--bg-cream);
+      background: var(--bg-canvas);
       border: 1.5px solid var(--border-color);
       border-radius: var(--radius-md);
       padding: 16px 20px;
@@ -1094,7 +1094,7 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: var(--matcha-primary);
+      background: var(--brand-primary);
       color: white;
       font-weight: 800;
       display: flex;
@@ -1108,7 +1108,7 @@
       position: fixed;
       bottom: 28px;
       right: 28px;
-      background: var(--matcha-dark);
+      background: var(--brand-dark);
       color: white;
       padding: 12px 20px;
       border-radius: var(--radius-md);
@@ -1138,6 +1138,138 @@
       border-top: 1.5px solid var(--border-color);
       background: white;
       margin-top: auto;
+    }
+
+    /* === Modern Tech Soft Neo-Brutalism + Bento Grid (Google I/O / Figma / Gumroad) === */
+    body {
+      background-color: #F4F4F0;
+      background-image: radial-gradient(#D4D4D8 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: #18181B;
+    }
+    .top-navbar {
+      background: #FFFFFF !important;
+      backdrop-filter: none !important;
+      border-bottom: 2.5px solid #18181B !important;
+    }
+    .catalog-sidebar, .aas-workstation, .stat-card, .drive-card {
+      background: #FFFFFF;
+      border: 2px solid #18181B !important;
+      border-radius: 16px !important;
+      box-shadow: 4px 4px 0 #18181B !important;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-tab-btn, .pill-btn, .btn-guide-pill, .btn-aas, .skill-card-item {
+      border: 2px solid #18181B !important;
+      border-radius: 12px !important;
+      box-shadow: 2px 2px 0 #18181B;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .nav-tab-btn:hover, .pill-btn:hover, .btn-guide-pill:hover, .skill-card-item:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #18181B;
+    }
+    .nav-tab-btn.active, .pill-btn.active {
+      background: #18181B !important;
+      color: #FFFFFF !important;
+      box-shadow: 3px 3px 0 #3B82F6 !important;
+    }
+    .btn-guide-pill {
+      background: #FEF08A !important;
+      color: #18181B !important;
+    }
+    .version-tag {
+      background: #34D399 !important;
+      color: #18181B !important;
+      border: 1.5px solid #18181B;
+      font-weight: 800;
+    }
+    .badge-science { background: #DBEAFE !important; color: #18181B !important; border: 1.5px solid #18181B; }
+    .badge-social  { background: #FCE7F3 !important; color: #18181B !important; border: 1.5px solid #18181B; }
+    .badge-tech    { background: #D1FAE5 !important; color: #18181B !important; border: 1.5px solid #18181B; }
+    .badge-meta    { background: #FEF08A !important; color: #18181B !important; border: 1.5px solid #18181B; }
+    .skill-card-item.active {
+      background: #FEF9C3 !important;
+      border: 2px solid #18181B !important;
+      box-shadow: 4px 4px 0 #18181B !important;
+    }
+    .bento-hero {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 1024px) {
+      .bento-hero { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .bento-hero { grid-template-columns: 1fr; }
+    }
+    .bento-card {
+      border: 2px solid #18181B;
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 4px 4px 0 #18181B;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .bento-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 #18181B;
+    }
+    .bento-chip {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border: 1.5px solid #18181B;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #18181B;
+      width: fit-content;
+    }
+    .bento-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #18181B;
+      line-height: 1.25;
+    }
+    .bento-card p {
+      font-size: 0.82rem;
+      color: #27272A;
+      line-height: 1.45;
+    }
+    .bento-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border: 2px solid #18181B;
+      border-radius: 10px;
+      background: #18181B;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      width: fit-content;
+    }
+    .bento-btn:hover { background: #27272A; }
+    .bento-cmd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      background: #FFFFFF;
+      border: 1.5px solid #18181B;
+      border-radius: 8px;
+      padding: 6px 9px;
+      color: #18181B;
+      overflow-x: auto;
+      white-space: nowrap;
     }
   </style>
 </head>
@@ -1754,8 +1886,8 @@
         name: 'Nhận biết & Thông hiểu',
         scoreTarget: 'Điểm 5.0 - 7.0 (Cơ bản)',
         badge: 'Cấp độ 1 • Cơ bản',
-        color: '#2E7D32',
-        bg: '#E8F5E9',
+        color: '#1D4ED8',
+        bg: '#EFF6FF',
         description: 'Nắm vững định nghĩa, công thức sách giáo khoa và giải thích hiện tượng cơ bản.'
       },
       'vd': {
@@ -2006,7 +2138,7 @@
               const file = item.getAsFile();
               if (file) {
                 processFile(file, 'Ảnh chụp màn hình (Clipboard Ctrl+V)');
-                triggerToast('Đã dán ảnh bài tập từ Clipboard (Ctrl + V)! 📸🐾');
+                triggerToast('Đã dán ảnh bài tập từ Clipboard (Ctrl + V)!');
                 e.preventDefault();
                 break;
               }
@@ -2159,7 +2291,7 @@
 
         // MODE 1 (MẶC ĐỊNH): 7-PILLAR UNIVERSAL META-COGNITIVE PROMPT (v2.0.0)
         let p = `# ==============================================================================\n`;
-        p += `# 🍵 EDUSKILLS-VN UNIVERSAL META-COGNITIVE PROMPT (CHUẨN 7 TRỤ CỘT v2.0 & BGD 2026)\n`;
+        p += `# EDUSKILLS-VN UNIVERSAL META-COGNITIVE PROMPT (CHUẨN 7 TRỤ CỘT v2.0 & BGD 2026)\n`;
         p += `# Kỹ năng: @${selectedSkillId} • Khối Lớp: ${gradeLevel} • Cấp độ: ${tierObj.name} • Độc lập Hệ sinh thái\n`;
         p += `# ==============================================================================\n\n`;
 
@@ -2267,7 +2399,7 @@
                   scanDurationMs: data.scanDurationMs,
                   engine: data.ocrEngine
                 });
-                triggerToast(`⚡ Đã quét chữ thành công (${data.ocrConfidence}% tin cậy, ${data.scanDurationMs || 0}ms)! 🐾`);
+                triggerToast(`⚡ Đã quét chữ thành công (${data.ocrConfidence}% tin cậy, ${data.scanDurationMs || 0}ms)!`);
               } else {
                 throw new Error('Fallback offline parser');
               }
@@ -2285,7 +2417,7 @@
                 scanDurationMs: 0,
                 engine: 'Heuristic Offline Parser'
               });
-              triggerToast(`Đã nhận diện ảnh đề bài "${fileName}" (Offline mode)! 📷🐾`);
+              triggerToast(`Đã nhận diện ảnh đề bài "${fileName}" (Offline mode)!`);
             } finally {
               setIsOcrLoading(false);
             }
@@ -2356,7 +2488,7 @@
         setExtractedMathText(sample.content);
         setDocAttachment(sample.content);
         setDetectedBadge(currentPreset.domainBadge);
-        triggerToast(`Đã nạp đề mẫu: ${sample.title}! ✨🐾`);
+        triggerToast(`Đã nạp đề mẫu: ${sample.title}!`);
       };
 
       // --- Offline Downloads & Copies ---
@@ -2372,7 +2504,7 @@
           a.click();
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
-          triggerToast(`Đã tải file ${selectedSkill.id}.SKILL.md về máy! 💾🐾`);
+          triggerToast(`Đã tải file ${selectedSkill.id}.SKILL.md về máy!`);
         } catch (e) {
           triggerToast(`Lỗi: ${e.message}`);
         }
@@ -2396,7 +2528,7 @@
             text += `\n\n========================================\n[PROMPT SƯ PHẠM ĐÍNH KÈM TỪ EDUSKILLS-VN]:\n${generatedPromptPayload}\n========================================\n`;
           }
           await navigator.clipboard.writeText(text);
-          triggerToast(`Đã sao chép toàn bộ Master Playbook ${selectedSkill.id}.SKILL.md! 🍵`);
+          triggerToast(`Đã sao chép toàn bộ Master Playbook ${selectedSkill.id}.SKILL.md!`);
         } catch (e) {
           triggerToast(`Lỗi sao chép: ${e.message}`);
         }
@@ -2407,28 +2539,18 @@
           {/* Top Navbar */}
           <header className="top-navbar">
             <div className="brand-section" onClick={() => setActiveTab('skills')}>
-              <svg className="brand-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="50" cy="50" r="46" fill="#588B69" />
-                <path d="M28 35L36 18L44 32" fill="#E29578" />
-                <path d="M72 35L64 18L56 32" fill="#E29578" />
-                <circle cx="50" cy="52" r="32" fill="#FFFFFF" />
-                <ellipse cx="40" cy="48" rx="4" ry="5" fill="#22382B" />
-                <ellipse cx="60" cy="48" rx="4" ry="5" fill="#22382B" />
-                <circle cx="41.5" cy="46" r="1.5" fill="#FFFFFF" />
-                <circle cx="61.5" cy="46" r="1.5" fill="#FFFFFF" />
-                <path d="M48 54L52 54L50 57Z" fill="#E29578" />
-                <path d="M46 59C48 61 52 61 54 59" stroke="#22382B" strokeWidth="2" strokeLinecap="round" />
-                <ellipse cx="33" cy="53" rx="4" ry="2.5" fill="#FFDDD2" />
-                <ellipse cx="67" cy="53" rx="4" ry="2.5" fill="#FFDDD2" />
-                <path d="M38 72H62C62 72 60 84 50 84C40 84 38 72 38 72Z" fill="#385E47" />
-                <ellipse cx="50" cy="72" rx="12" ry="3" fill="#7DAA8B" />
+              <svg className="brand-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="EduSkills-VN">
+                <rect x="6" y="6" width="88" height="88" rx="22" fill="#18181B" />
+                <path d="M26 34C26 30.6863 28.6863 28 32 28H48V72H32C28.6863 72 26 69.3137 26 66V34Z" stroke="#FFFFFF" strokeWidth="5" strokeLinejoin="round" />
+                <path d="M74 34C74 30.6863 71.3137 28 68 28H52V72H68C71.3137 72 74 69.3137 74 66V34Z" stroke="#FFFFFF" strokeWidth="5" strokeLinejoin="round" />
+                <circle cx="50" cy="24" r="6" fill="#FACC15" stroke="#18181B" strokeWidth="2" />
               </svg>
               <div className="brand-title-group">
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                   <h1>EduSkills-VN</h1>
-                  <span className="version-tag">v2.0.0</span>
+                  <span className="version-tag">v2.9.0</span>
                 </div>
-                <p>Matcha Mèo Ú • Hỗ trợ học tập THPT & Trích xuất đề bài</p>
+                <p>Soft Neo-Brutalism Bento Hub • 30 Skills & All-in-One Gemini Gem</p>
               </div>
             </div>
 
@@ -2463,6 +2585,35 @@
 
           {/* Main App Container */}
           <main className="app-container">
+          {/* Soft Neo-Brutalism Bento Grid Hero */}
+          <section className="bento-hero" aria-label="Tổng quan EduSkills-VN">
+            <div className="bento-card" style={{ background: '#FEF08A' }}>
+              <span className="bento-chip">ALL-IN-ONE GEMINI GEM</span>
+              <h3>1 Gem duy nhất — Tích hợp đủ 30 Skills</h3>
+              <p>Upload đúng 4 file Knowledge + dán 1 Router gọn (`GEM_INSTRUCTIONS.md`). Không cần gọi rời từng skill.</p>
+              <a className="bento-btn" href="https://github.com/Wothing0406/EduSkills-VN/tree/main/gemini-gem" target="_blank" rel="noreferrer">
+                <i className="fa-solid fa-wand-magic-sparkles"></i> Mở gói Gemini Gem
+              </a>
+            </div>
+            <div className="bento-card" style={{ background: '#FFFFFF' }}>
+              <span className="bento-chip" style={{ background: '#EDE9FE' }}>30 SKILLS TỰ CHỨA</span>
+              <h3>THPT → Đại học → Đời sống học tập</h3>
+              <p>16 THPT • 8 ĐH/NCKH • 2 Tư vấn • 4 Công cụ mới (Quiz thường 3 dạng, Flashcard, Sơ đồ SVG/Ảnh, Nhắc lịch Gemini Tasks & .ics).</p>
+            </div>
+            <div className="bento-card" style={{ background: '#D1FAE5' }}>
+              <span className="bento-chip">CONTENT-FIRST</span>
+              <h3>Meta-tools ưu tiên tài liệu của bạn</h3>
+              <p>Tự chia số câu/thẻ/slide theo độ dài tài liệu, giải thích rõ lỗi sai & mẹo nhớ dễ hiểu, chống AI slop.</p>
+            </div>
+            <div className="bento-card" style={{ background: '#DBEAFE' }}>
+              <span className="bento-chip">CÀI ĐA NỀN TẢNG</span>
+              <h3>Chạy trên mọi máy (Win / macOS / Linux)</h3>
+              <div className="bento-cmd">npx skills add Wothing0406/EduSkills-VN</div>
+              <button className="bento-btn" onClick={() => { navigator.clipboard?.writeText('npx skills add Wothing0406/EduSkills-VN --skill "*" --copy -y'); triggerToast('Đã copy lệnh npx skills add!'); }}>
+                <i className="fa-solid fa-copy"></i> Copy lệnh cài full
+              </button>
+            </div>
+          </section>
             {/* VIEW 1: SKILLS & WORKSTATION */}
             {activeTab === 'skills' && (
               <div className="skills-workspace-grid">
@@ -2586,7 +2737,7 @@
                   >
                     <div className="upload-top-header">
                       <div className="upload-title">
-                        <i className="fa-solid fa-camera-retro" style={{ color: 'var(--matcha-accent)' }}></i>
+                        <i className="fa-solid fa-camera-retro" style={{ color: 'var(--brand-accent)' }}></i>
                         {currentPreset.actionHeader}
                       </div>
                       <span className="ocr-paste-badge">
@@ -2640,14 +2791,14 @@
                       onClick={() => fileInputRef.current && fileInputRef.current.click()}
                     >
                       <i className="fa-solid fa-cloud-arrow-up"></i>
-                      <p style={{ fontWeight: 800, fontSize: '0.94rem', color: 'var(--matcha-dark)', marginBottom: '4px' }}>
+                      <p style={{ fontWeight: 800, fontSize: '0.94rem', color: 'var(--brand-dark)', marginBottom: '4px' }}>
                         {currentPreset.dropText}
                       </p>
                       <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                         {currentPreset.dropSubText}
                       </p>
                       {isOcrLoading && (
-                        <div style={{ marginTop: '10px', color: 'var(--matcha-primary)', fontWeight: 700, fontSize: '0.84rem' }}>
+                        <div style={{ marginTop: '10px', color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.84rem' }}>
                           <i className="fa-solid fa-spinner fa-spin"></i> Đang nhận diện nội dung...
                         </div>
                       )}
@@ -2697,7 +2848,7 @@
                             <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                               <p><strong>Nguồn:</strong> {uploadedFile ? uploadedFile.name : 'Ảnh chụp màn hình'}</p>
                               <p><strong>Kích thước:</strong> {uploadedFile ? (uploadedFile.size / 1024).toFixed(1) + ' KB' : 'Clipboard buffer'}</p>
-                              <span style={{ color: '#2E7D32', fontWeight: 700 }}>
+                              <span style={{ color: '#1D4ED8', fontWeight: 700 }}>
                                 <i className="fa-solid fa-check"></i> Đã nhận diện nội dung
                               </span>
                             </div>
@@ -2735,7 +2886,7 @@
                   <div className="prompt-builder-card">
                     <div className="builder-header">
                       <div className="builder-title">
-                        <i className="fa-solid fa-wand-magic-sparkles" style={{ color: 'var(--matcha-accent)' }}></i>
+                        <i className="fa-solid fa-wand-magic-sparkles" style={{ color: 'var(--brand-accent)' }}></i>
                         Trình tạo prompt học tập
                       </div>
                       <span className="badge-tag-aas badge-science">Cấu trúc chuẩn</span>
@@ -2795,8 +2946,8 @@
                           </button>
                         ))}
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', background: 'var(--bg-matcha-subtle)', padding: '7px 12px', borderRadius: '6px', border: '1px solid #C8E6C9' }}>
-                        <i className="fa-solid fa-circle-info" style={{ color: 'var(--matcha-primary)' }}></i>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', background: 'var(--bg-surface-subtle)', padding: '7px 12px', borderRadius: '6px', border: '1px solid #C8E6C9' }}>
+                        <i className="fa-solid fa-circle-info" style={{ color: 'var(--brand-primary)' }}></i>
                         <strong> {USAGE_CONTEXTS[usageContext].tagline}:</strong> {USAGE_CONTEXTS[usageContext].description}
                       </div>
                     </div>
@@ -2916,7 +3067,7 @@
                               </option>
                             ))}
                           </select>
-                          <p style={{ fontSize: '0.78rem', color: '#2E7D32', fontWeight: 600 }}>
+                          <p style={{ fontSize: '0.78rem', color: '#1D4ED8', fontWeight: 600 }}>
                             <i className="fa-solid fa-circle-info"></i> Dẫn nguồn và công thức theo tài liệu SGK đã chọn.
                           </p>
                         </div>
@@ -3041,7 +3192,7 @@
             {activeTab === 'drive' && (
               <div>
                 <div style={{ marginBottom: '24px' }}>
-                  <h2 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.8rem', color: 'var(--matcha-dark)' }}>
+                  <h2 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.8rem', color: 'var(--brand-dark)' }}>
                     📚 Tủ sách giáo khoa tham khảo
                   </h2>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>
@@ -3059,8 +3210,8 @@
                             width: '46px', 
                             height: '46px', 
                             borderRadius: '12px', 
-                            background: grade === 10 ? '#E8F5E9' : grade === 11 ? '#E3F2FD' : '#FFF3E0',
-                            color: grade === 10 ? '#2E7D32' : grade === 11 ? '#1565C0' : '#E65100',
+                            background: grade === 10 ? '#EFF6FF' : grade === 11 ? '#E3F2FD' : '#FFF3E0',
+                            color: grade === 10 ? '#1D4ED8' : grade === 11 ? '#1565C0' : '#E65100',
                             display: 'flex', 
                             alignItems: 'center', 
                             justifyContent: 'center',
@@ -3077,8 +3228,8 @@
                             fontWeight: 700, 
                             padding: '3px 10px', 
                             borderRadius: '20px',
-                            background: 'var(--bg-matcha-light)',
-                            color: 'var(--matcha-primary)',
+                            background: 'var(--bg-surface-muted)',
+                            color: 'var(--brand-primary)',
                             display: 'inline-block',
                             marginBottom: '12px'
                           }}>
@@ -3119,7 +3270,7 @@
             {activeTab === 'prompt-standard' && (
               <div className="standard-doc-card">
                 <div style={{ borderBottom: '2px solid var(--border-color)', paddingBottom: '16px', marginBottom: '20px' }}>
-                  <h2 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.8rem', color: 'var(--matcha-dark)', marginBottom: '8px' }}>
+                  <h2 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.8rem', color: 'var(--brand-dark)', marginBottom: '8px' }}>
                     📜 Cấu trúc prompt học tập
                   </h2>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>
@@ -3132,7 +3283,7 @@
                     Prompt học tập hiệu quả cần cấu trúc rõ ràng, định hướng vai trò, bối cảnh và yêu cầu cụ thể để mô hình đưa ra giải thích chi tiết, chính xác.
                   </p>
 
-                  <h3 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.2rem', color: 'var(--matcha-primary)', margin: '20px 0 10px 0' }}>
+                  <h3 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.2rem', color: 'var(--brand-primary)', margin: '20px 0 10px 0' }}>
                     Khung thành phần cốt lõi
                   </h3>
                   <ul style={{ paddingLeft: '24px', marginBottom: '20px' }}>
@@ -3162,7 +3313,7 @@
                   <i className="fa-solid fa-xmark"></i>
                 </button>
 
-                <h2 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.6rem', color: 'var(--matcha-dark)', marginBottom: '8px' }}>
+                <h2 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.6rem', color: 'var(--brand-dark)', marginBottom: '8px' }}>
                   📖 Hướng dẫn sử dụng
                 </h2>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '24px' }}>
@@ -3172,7 +3323,7 @@
                 <div className="guide-step-card">
                   <div className="guide-step-num">1</div>
                   <div>
-                    <h4 style={{ fontWeight: 800, color: 'var(--matcha-dark)', marginBottom: '4px' }}>
+                    <h4 style={{ fontWeight: 800, color: 'var(--brand-dark)', marginBottom: '4px' }}>
                       Bước 1: Chọn môn học và khối lớp
                     </h4>
                     <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
@@ -3184,7 +3335,7 @@
                 <div className="guide-step-card">
                   <div className="guide-step-num">2</div>
                   <div>
-                    <h4 style={{ fontWeight: 800, color: 'var(--matcha-dark)', marginBottom: '4px' }}>
+                    <h4 style={{ fontWeight: 800, color: 'var(--brand-dark)', marginBottom: '4px' }}>
                       Bước 2: Tải lên đề bài hoặc tài liệu
                     </h4>
                     <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
@@ -3196,7 +3347,7 @@
                 <div className="guide-step-card">
                   <div className="guide-step-num">3</div>
                   <div>
-                    <h4 style={{ fontWeight: 800, color: 'var(--matcha-dark)', marginBottom: '4px' }}>
+                    <h4 style={{ fontWeight: 800, color: 'var(--brand-dark)', marginBottom: '4px' }}>
                       Bước 3: Chọn tài liệu tham khảo
                     </h4>
                     <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
@@ -3208,7 +3359,7 @@
                 <div className="guide-step-card">
                   <div className="guide-step-num">4</div>
                   <div>
-                    <h4 style={{ fontWeight: 800, color: 'var(--matcha-dark)', marginBottom: '4px' }}>
+                    <h4 style={{ fontWeight: 800, color: 'var(--brand-dark)', marginBottom: '4px' }}>
                       Bước 4: Chọn phương pháp hướng dẫn
                     </h4>
                     <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
@@ -3220,7 +3371,7 @@
                 <div className="guide-step-card">
                   <div className="guide-step-num">5</div>
                   <div>
-                    <h4 style={{ fontWeight: 800, color: 'var(--matcha-dark)', marginBottom: '4px' }}>
+                    <h4 style={{ fontWeight: 800, color: 'var(--brand-dark)', marginBottom: '4px' }}>
                       Bước 5: Sao chép câu lệnh và gửi cho AI
                     </h4>
                     <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
@@ -3247,7 +3398,7 @@
 
           {/* Footer */}
           <footer className="footer-cute">
-            <p>🐾 EduSkills-VN v2.0.0 • Tác giả: <strong>Nguyễn Duy Quang</strong> (Email: poiairo4628@gmail.com | ĐT: 0795277227)</p>
+            <p>EduSkills-VN • Tác giả: <strong>Nguyễn Duy Quang</strong> (Email: poiairo4628@gmail.com • GitHub: Wothing0406/EduSkills-VN)</p>
             <p style={{ marginTop: '4px', fontSize: '0.76rem', color: 'var(--text-light)' }}>
               Hệ thống hỗ trợ học tập và tạo câu lệnh có cấu trúc theo chương trình THPT.
             </p>
@@ -3255,7 +3406,7 @@
 
           {/* Cute Toast Notification */}
           <div className={`cute-toast ${showToast ? 'show' : ''}`}>
-            <i className="fa-solid fa-paw" style={{ color: 'var(--honey-warm)' }}></i>
+            <i className="fa-solid fa-circle-check" style={{ color: 'var(--accent-muted)' }}></i>
             <span>{toastMsg}</span>
           </div>
         </div>

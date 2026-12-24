@@ -60,9 +60,19 @@ EXPECTED_UNIVERSITY_STAGE1_SKILLS = sorted(
     ]
 )
 
-EXPECTED_SKILLS = sorted(EXPECTED_THPT_SKILLS + EXPECTED_UNIVERSITY_STAGE1_SKILLS)
+EXPECTED_STUDY_TOOLS_SKILLS = sorted(
+    [
+        "lap-lich-nhac-hoc",
+        "tao-flashcard",
+        "tao-quiz",
+        "thiet-ke-so-do-anh",
+    ]
+)
+
+EXPECTED_SKILLS = sorted(EXPECTED_THPT_SKILLS + EXPECTED_UNIVERSITY_STAGE1_SKILLS + EXPECTED_STUDY_TOOLS_SKILLS)
 THPT_SET = set(EXPECTED_THPT_SKILLS)
 UNI_STAGE1_SET = set(EXPECTED_UNIVERSITY_STAGE1_SKILLS)
+STUDY_TOOLS_SET = set(EXPECTED_STUDY_TOOLS_SKILLS)
 
 ALLOWED_FRONTMATTER_KEYS = {"name", "description", "license", "allowed-tools", "metadata"}
 MAX_NAME_LENGTH = 64
@@ -90,6 +100,12 @@ BANNED_RIGID_PHRASES = [
     re.compile(r"tuyệt đối không được chỉ trả lời.*cụt ngủn", re.IGNORECASE),
     re.compile(r"bắt buộc triển khai đầy đủ 4 tầng", re.IGNORECASE),
     re.compile(r"master universal system prompt", re.IGNORECASE),
+]
+
+BANNED_LEAKS_AND_BRANDING = [
+    re.compile(r"matcha|mèo\s*ú", re.IGNORECASE),
+    re.compile(r"C:\\Users\\|QuangDev|skillsGeminiTHPT", re.IGNORECASE),
+    re.compile(r"0795277227"),
 ]
 
 MARKDOWN_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
@@ -200,6 +216,10 @@ def check_placeholders_and_rules(md_file: Path) -> List[str]:
         if pat.search(prose):
             errors.append(f"{md_file}: Còn quy định cứng nhắc/lặp cần loại bỏ khớp '{pat.pattern}'")
 
+    for pat in BANNED_LEAKS_AND_BRANDING:
+        if pat.search(raw):
+            errors.append(f"{md_file}: Chứa theme cá nhân, đường dẫn cục bộ hoặc thông tin nhạy cảm khớp '{pat.pattern}'")
+
     return errors
 
 
@@ -257,7 +277,15 @@ def validate_single_skill(skill_dir: Path) -> Tuple[str | None, List[str]]:
     if not skill_md.exists():
         return None, [f"{skill_dir}: Thiếu tệp bắt buộc SKILL.md"]
 
-    raw = skill_md.read_text(encoding="utf-8")
+    raw_bytes = skill_md.read_bytes()
+    if raw_bytes.startswith(b"\xef\xbb\xbf"):
+        errors.append(f"{skill_md}: Chứa UTF-8 BOM (Gemini Web UI yêu cầu UTF-8 không BOM)")
+    if b"\r" in raw_bytes:
+        errors.append(f"{skill_md}: Chứa CRLF/CR (phải dùng LF '\\n' để tương thích đa nền tảng và Gemini)")
+    if not raw_bytes.startswith(b"---\n"):
+        errors.append(f"{skill_md}: Byte 0 phải bắt đầu bằng '---\\n'")
+
+    raw = raw_bytes.decode("utf-8")
     meta, body, fm_err = extract_frontmatter(raw)
     if fm_err or meta is None:
         return None, [f"{skill_md}: {fm_err}"]
@@ -296,6 +324,8 @@ def validate_single_skill(skill_dir: Path) -> Tuple[str | None, List[str]]:
         desc = desc.strip()
         if "<" in desc or ">" in desc:
             errors.append(f"{skill_md}: 'description' không được chứa ký tự '<' hoặc '>'")
+        if ":" in desc:
+            errors.append(f"{skill_md}: 'description' không nên chứa dấu ':' nội bộ (dễ lỗi bộ phân tích YAML đơn giản của Gemini)")
         if len(desc) > MAX_DESC_LENGTH:
             errors.append(
                 f"{skill_md}: 'description' quá dài ({len(desc)} > {MAX_DESC_LENGTH} ký tự)"
@@ -319,6 +349,10 @@ def validate_single_skill(skill_dir: Path) -> Tuple[str | None, List[str]]:
                 ("ma trận lỗi 6 cột", r"\|\s*dấu hiệu\s*\|\s*cách hiểu sai\s*\|\s*nguyên nhân\s*\|\s*quy tắc đúng\s*\|"),
                 ("chế độ hoạt động không có công cụ (standalone)", r"không có công cụ"),
                 ("chế độ tận dụng công cụ khi có (workspace)", r"tận dụng công cụ"),
+                ("chuẩn giải thích dễ hiểu", r"chuẩn giải thích dễ hiểu"),
+                ("kiểm chứng 3 tầng (anti-shortcut)", r"cổng kiểm chứng 3 tầng"),
+                ("khóa trình độ", r"khóa trình độ"),
+                ("quy tắc giao diện sạch trung tính", r"nền sáng sạch trung tính"),
             ]:
                 if not re.search(pat, low_body):
                     errors.append(f"{skill_md}: Thiếu quy chuẩn {req_label}")
@@ -333,6 +367,10 @@ def validate_single_skill(skill_dir: Path) -> Tuple[str | None, List[str]]:
                 ("phân loại Loại B (chẩn đoán/gợi mở)", r"loại b\b"),
                 ("phân loại Loại C (giải đầy đủ/phản biện)", r"loại c\b"),
                 ("phân loại Loại D (@canvas/học liệu tương tác)", r"loại d\b.*canvas|@canvas"),
+                ("khóa trình độ", r"khóa trình độ"),
+                ("chuẩn giải thích dễ hiểu", r"chuẩn giải thích dễ hiểu"),
+                ("cổng kiểm chứng 3 tầng (anti-shortcut)", r"cổng kiểm chứng 3 tầng"),
+                ("quy tắc giao diện sạch trung tính", r"nền sáng sạch trung tính"),
             ]:
                 if not re.search(pat, low_body):
                     errors.append(f"{skill_md}: Thiếu quy chuẩn {req_label}")

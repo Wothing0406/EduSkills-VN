@@ -6,7 +6,6 @@ cls
 echo =============================================================
 echo   🎓 CHƯƠNG TRÌNH KHỞI ĐỘNG HỆ THỐNG EDUSKILLS-VN (THPT 2026)
 echo   Chủ nhiệm dự án: Nguyễn Duy Quang
-echo   Hotline / Zalo:  0795277227
 echo   Email:           poiairo4628@gmail.com
 echo =============================================================
 echo.
@@ -39,7 +38,7 @@ if %errorlevel% neq 0 (
 )
 
 :: 3. Mở trình duyệt và chạy Máy chủ cục bộ
-echo [3/3] Đang khởi chạy máy chủ cục bộ và mở giao diện Matcha Mèo Ú Hub (React 18)...
+echo [3/3] Đang khởi chạy máy chủ cục bộ và mở giao diện EduSkills-VN Web Hub...
 timeout /t 2 >nul
 start http://localhost:3000
 

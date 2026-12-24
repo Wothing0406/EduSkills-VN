@@ -28,7 +28,7 @@ Dự án **EduSkills-VN** hoạt động dựa trên các nguyên tắc bất bi
 Khi đóng góp, bạn cần đặt tệp tin vào đúng phân hệ chức năng:
 
 ```text
-skillsGeminiTHPT/
+EduSkills-VN/
 ├── skills/                            # Kho tri thức Prompt Skills (UASS v2.0)
 │   ├── khoa-hoc-tu-nhien/             # KHTN: Toán, Vật lí, Hóa học, Sinh học
 │   ├── khoa-hoc-xa-hoi/              # KHXH: Ngữ văn, Lịch sử, Địa lí, GD Kinh tế & Pháp luật

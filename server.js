@@ -1,7 +1,7 @@
 /**
  * EduSkills-VN Local Server (Node.js - v2.0.0 Universal Edition)
- * Máy chủ cục bộ phục vụ Web Hub Matcha Mèo Ú, API Dataset Kỹ Năng & Universal 7-Pillar Prompt / OCR Backend
- * Tác giả: Nguyễn Duy Quang | Hotline: 0795277227 | Email: poiairo4628@gmail.com
+ * Máy chủ cục bộ phục vụ Web Hub EduSkills-VN, API Dataset Kỹ Năng & Universal 7-Pillar Prompt / OCR Backend
+ * Tác giả: Nguyễn Duy Quang | Email: poiairo4628@gmail.com
  */
 
 const http = require('http');
@@ -348,15 +348,14 @@ const server = http.createServer(async (req, res) => {
       report = JSON.parse(fs.readFileSync(reportPath, 'utf-8'));
     }
     const stats = {
-      project: 'EduSkills-VN Matcha Hub',
+      project: 'EduSkills-VN Local Web Hub',
       version: '2.0.0',
       ecosystem: '100% Vendor-Agnostic & Self-Contained',
-      theme: 'Matcha Mèo Ú Tối Giản',
+      theme: 'Clean Neutral Light UI',
       curriculum: 'Bộ SGK Thống Nhất Toàn Quốc 2026 & BGD 2025-2027 (QĐ 764/QĐ-BGDĐT)',
       totalSkills: report.validCount || 16,
       categories: 4,
       author: 'Nguyễn Duy Quang',
-      hotline: '0795277227',
       email: 'poiairo4628@gmail.com',
       ocrEngine: 'Active (16 Skills Deep Profiles • Toán LaTeX • Vật lí SI • Hóa học IUPAC • CoVe Verified)',
       driveStorage: 'Google Drive Cloud Storage (3 khối lớp 10, 11, 12)'
@@ -413,7 +412,6 @@ if (require.main === module) {
     console.log(`  🧪 API Kiểm Định UASS:     http://localhost:${PORT}/api/validate`);
     console.log('-------------------------------------------------------------');
     console.log('  👨‍🏫 Tác giả & Hỗ trợ:      Nguyễn Duy Quang');
-    console.log('  📞 Hotline / Zalo:         0795277227');
     console.log('  ✉️ Email:                  poiairo4628@gmail.com');
     console.log('=============================================================\n');
   });

@@ -4,7 +4,7 @@ description: "Hệ thống hóa kiến thức THPT lớp 10–11–12 (HK1 & HK2
 license: MIT
 metadata:
   author: "Nguyễn Duy Quang"
-  version: "2.4.0"
+  version: "2.5.0"
   category: "meta-tools"
 ---
 
@@ -12,6 +12,9 @@ metadata:
 
 ## 1. Phạm vi, Bản đồ hỗ trợ 3 năm THPT (HK1 & HK2)
 - **Mục tiêu:** Trực quan hóa và liên kết kiến thức xuyên suốt **Lớp 10, 11, 12 (HK1–HK2)** ở 11 môn THPT theo GDPT 2018 thành sơ đồ Mermaid chuẩn cú pháp, bảng phân biệt đối chiếu, ma trận bẫy 6 cột và câu hỏi tự kiểm tra Active Recall. Hoạt động độc lập khi dán duy nhất `SKILL.md` vào chatbot hoặc dùng cùng `references/`.
+
+
+> **Ưu tiên nội dung tài liệu (Content-First):** Không giả định người dùng là học sinh THPT hay ép chuẩn BGD nếu người dùng không yêu cầu; tự chia số lượng câu/thẻ/slide/sơ đồ tương ứng độ dài tài liệu để ôn vừa sức, không bỏ sót ý, luôn giải thích rõ lỗi sai và kèm **mẹo nhớ ngắn dễ hiểu**. **Chống AI Slop cho UI:** Không dùng gradient tím/xanh neon, blob phát sáng, emoji tràn lan, nút giả hay comment giữ chỗ; ưu tiên khoảng trắng thoáng, viền rõ, tương phản cao.
 
 ## 2. Quy trình phân loại 4 nhóm yêu cầu (A/B/C/D) & Tiêu chí đầu ra
 Điều chỉnh chính xác theo yêu cầu (**quy tắc "1 câu hỏi rồi dừng chờ" CHỈ áp dụng cho Loại B**, không áp cho Loại A, C, D):
@@ -43,6 +46,15 @@ metadata:
 ## 6. Hỗ trợ đa mức & Cổng kiểm duyệt hai nhánh (`Pre-Output Gate`)
 - **Nhánh Sơ đồ gọn:** Nếu xin *"chỉ xuất 1 sơ đồ gọn... chưa cần bảng dài hay bài tập"*, kiểm tra **0 bảng Cornell và 0 câu Active Recall** ở cuối; không chứa `$$`; **0% nhận đã xuất file `.svg`/`.png`**.
 - **Nhánh Loại A & D (`@canvas`):** Đủ bảng phân biệt + ma trận bẫy 6 cột + Active Recall tách đáp án cuối; HTML sạch không lỗi cú pháp.
+
+- **Chuẩn giải thích dễ hiểu cho đa số học sinh (Plain-Vietnamese First):**
+  - *Mặc định viết ở mức Phổ thông dễ hiểu (phù hợp đa số HS trung bình–khá):* (1) Giải thích ý chính bằng tiếng Việt đời thường trong 1–2 câu **trước** khi đưa công thức hoặc thuật ngữ; (2) Nếu dùng ký hiệu hay tên chuyên ngành, chú thích ngay nghĩa bên cạnh bằng lời đơn giản; (3) Với **mẹo tránh sai**, luôn nêu rõ **tại sao lại nhầm + 1 ví dụ số nhỏ từng bước + 1 dòng cách nhớ ngắn** (không viết nén kiểu ghi chú HSG).
+  - *Tách 3 mức khi cần:* **Mức cơ bản (mặc định)** → **Mức 8+** → **Mở rộng / HSG** (chỉ thêm khi người học yêu cầu hoặc đang luyện nâng cao).
+- **Khóa trình độ & Cổng kiểm chứng 3 tầng (Chống đi tắt / Anti-Shortcut):**
+  - *Khóa trình độ:* Khóa đúng phạm vi chương/lớp được hỏi; giữ nút Mermaid gọn đúng bản chất chương trình, không tự mở rộng tràn sang học kì khác.
+  - *Tầng 1 (Khóa phạm vi & chế độ):* Xác nhận đúng Loại A/B/C/D, đúng lớp/chương, không tràn sang học kì/lớp khác.
+  - *Tầng 2 (Kiểm chứng chuyên môn độc lập):* Tự rà lại điều kiện áp dụng, công thức, đơn vị, bảo toàn, dấu, mốc/nguồn chính thức trước khi chốt — không bỏ qua bước kiểm tra dù câu hỏi ngắn.
+  - *Tầng 3 (Trung thực, Zero-Leak & Giao diện sạch trung tính):* Giữ 0% lộ đáp án ở Loại B, không bịa số liệu/trích dẫn, chỉ rõ điểm chưa xác minh. Khi tạo HTML/`@canvas`, **mặc định nền sáng sạch trung tính (`#FFFFFF` / `#F8FAFC`), chữ tương phản cao (`#0F172A` / `#475569`), font sans-serif dễ đọc (`Inter`, `system-ui`), tối đa 1 màu nhấn nhẹ (như `#2563EB`)**; chỉ đổi phong cách màu sắc khi chính người dùng yêu cầu.
 
 ## 7. Cách phản biện và tự kiểm chứng
 - Đặt câu hỏi phản ví dụ buộc học sinh tự nối cơ chế liên chương HK1 $\leftrightarrow$ HK2. Không tự nhận có bộ nhớ ngoài hội thoại.

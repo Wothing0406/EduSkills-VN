@@ -9,7 +9,8 @@ Nguồn JSON máy đọc: [`catalog/skills-catalog.json`](skills-catalog.json).
 
 | Tầng | Phạm vi | Số skill đã có thư mục thật trong `skills/` | Trạng thái công bố |
 |---|---|---:|---|
-| **THPT (Lớp 10–12)** | 11 môn học GDPT 2018 + 5 meta-tools (`v2.4.0`) | **16** | `released` (đã test `24` ca + `7` hồi quy trên `gemini-3.1-flash-lite`; chưa gắn `expert-reviewed`) |
+| **THPT (Lớp 10–12)** | 11 môn học GDPT 2018 + 5 meta-tools (`v2.5.0`; `tao-quiz-bgd` `v2.9.0` chuyên đề THPT đủ 3 dạng) | **16** | `released` (chuẩn dễ hiểu Plain-Vietnamese First, 3 tầng kiểm chứng) |
+| **Công cụ học tập (Mọi người dùng)** | `tao-quiz` (quiz thường đủ 3 dạng), `tao-flashcard`, `thiet-ke-so-do-anh`, `lap-lich-nhac-hoc` (`v1.0.0`) | **4** | `structurally-valid` (Content-First, HTML 3 dạng/lật thẻ/CSV Anki, SVG/prompt ảnh, Gemini Tasks/ICS) |
 | **Lớp A (Giai đoạn 1 + Tư vấn)** | `chuyen-tiep-dai-hoc`, `hoc-dai-hoc-hieu-qua`, `viet-hoc-thuat`, `phuong-phap-nghien-cuu`, `tu-van-huong-nghiep-tuyen-sinh`, `tu-van-tam-ly-hoc-duong` | **6** | 4 skill học thuật/nghiên cứu đạt `behavior-tested`; 2 skill tư vấn ở trạng thái `structurally-valid` |
 | **Lớp B (Giai đoạn 1)** | `giai-tich-dai-hoc`, `dai-so-tuyen-tinh`, `xac-suat-thong-ke`, `lap-trinh-can-ban` | **4** | Đang kiểm định cấu trúc & chạy test đa ngành (`v1.0.0`) |
 | **Giai đoạn 2 (Lộ trình)** | `vat-li-dai-cuong`, `hoa-hoc-dai-cuong`, `sinh-hoc-dai-cuong`, `kinh-te-hoc-co-ban`, `doc-phan-bien-paper`, `phan-tich-du-lieu`, `thiet-ke-thi-nghiem`, `do-an-dai-hoc` | **0** *(không tạo file rỗng)* | `planned` |

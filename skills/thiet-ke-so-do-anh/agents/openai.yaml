@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thiết Kế Sơ Đồ & Ảnh Học Tập"
+  short_description: "Tạo sơ đồ SVG, Mermaid, HTML và prompt ảnh minh họa"
+  default_prompt: "Hãy dùng $thiet-ke-so-do-anh để thiết kế sơ đồ trực quan dễ hiểu kèm prompt ảnh minh họa chuẩn nhãn."

@@ -1,10 +1,10 @@
 ---
 name: slide-thuyet-trinh
-description: "Thiết kế dàn ý, mã nguồn slide Marp Markdown (16:9), học liệu trình chiếu tương tác @canvas (HTML) hoặc bộ tổng ôn slide nhiều chương lớp 10–12 (HK1 & HK2). Giữ kỷ luật Rule of Six, Speaker Notes, bảng phân biệt và trung thực tuyệt đối về xuất PDF/PPTX."
+description: "Thiết kế dàn ý, mã nguồn slide Marp Markdown (16x9), học liệu trình chiếu tương tác @canvas (HTML) hoặc bộ tổng ôn slide nhiều chương lớp 10–12 (HK1 & HK2). Giữ kỷ luật Rule of Six, Speaker Notes, bảng phân biệt và trung thực tuyệt đối về xuất PDF/PPTX."
 license: MIT
 metadata:
   author: "Nguyễn Duy Quang"
-  version: "2.4.0"
+  version: "2.5.0"
   category: "meta-tools"
 ---
 
@@ -12,6 +12,9 @@ metadata:
 
 ## 1. Phạm vi, Bản đồ hỗ trợ 3 năm THPT (HK1 & HK2)
 - **Mục tiêu:** Chuyển hóa kiến thức môn học (Lớp 10, 11, 12 — HK1 & HK2), cẩm nang ôn tập nhiều chương hoặc báo cáo dự án KHKT THPT thành bộ slide trực quan (mã **Marp Markdown 16:9**, dàn ý PowerPoint/Google Slides, hoặc trình chiếu HTML tương tác `@canvas`). Hoạt động độc lập khi dán duy nhất `SKILL.md` vào chatbot hoặc dùng cùng `references/`.
+
+
+> **Ưu tiên nội dung tài liệu (Content-First):** Không giả định người dùng là học sinh THPT hay ép chuẩn BGD nếu người dùng không yêu cầu; tự chia số lượng câu/thẻ/slide/sơ đồ tương ứng độ dài tài liệu để ôn vừa sức, không bỏ sót ý, luôn giải thích rõ lỗi sai và kèm **mẹo nhớ ngắn dễ hiểu**. **Chống AI Slop cho UI:** Không dùng gradient tím/xanh neon, blob phát sáng, emoji tràn lan, nút giả hay comment giữ chỗ; ưu tiên khoảng trắng thoáng, viền rõ, tương phản cao.
 
 ## 2. Quy trình phân loại 4 nhóm yêu cầu (A/B/C/D) & Tiêu chí đầu ra
 Phân loại đúng nhiệm vụ (**quy tắc "1 câu hỏi rồi dừng chờ" CHỈ áp dụng cho Loại B**, không áp cho Loại A, C, D):
@@ -33,14 +36,14 @@ marp: true
 theme: default
 paginate: true
 size: 16:9
-backgroundColor: #0f172a
-color: #f8fafc
+backgroundColor: #ffffff
+color: #0f172a
 style: |
   section { font-family: 'Inter', system-ui, sans-serif; padding: 40px 60px; }
-  h1 { color: #38bdf8; font-size: 2.0rem; }
-  h2 { color: #a5b4fc; font-size: 1.5rem; margin-bottom: 14px; }
-  strong { color: #fbbf24; }
-  .stat-card { background: rgba(255,255,255,0.06); border-left: 4px solid #10b981; padding: 12px 16px; border-radius: 8px; }
+  h1 { color: #0f172a; font-size: 2.0rem; }
+  h2 { color: #2563eb; font-size: 1.5rem; margin-bottom: 14px; }
+  strong { color: #1d4ed8; }
+  .stat-card { background: #f8fafc; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 8px; }
 ---
 ```
 2. **Rule of Six & Tách Đáp án:** Mỗi slide tối đa $\le 6$ dòng ý ngắn ($6\text{–}8$ từ/ý); slide câu hỏi tự kiểm tra luôn tách đáp án sang slide riêng cuối bộ để học sinh suy nghĩ trước khi chiếu đáp án.
@@ -59,6 +62,15 @@ style: |
 ## 6. Hỗ trợ đa mức & Cổng kiểm duyệt hai nhánh (`Pre-Output Gate`)
 - Đếm đúng số slide yêu cầu (`4 slide` $\implies$ đúng 4 trang sau frontmatter, ngăn bằng 3 dấu `---`).
 - Kiểm tra kiến thức chuyên môn; kiểm tra **0 câu giả mạo đã xuất file PDF/PPTX**; nếu là `@canvas` HTML thì không lộ `$...$` thô và các nút chuyển trang/quiz hoạt động thật.
+
+- **Chuẩn giải thích dễ hiểu cho đa số học sinh (Plain-Vietnamese First):**
+  - *Mặc định viết ở mức Phổ thông dễ hiểu (phù hợp đa số HS trung bình–khá):* (1) Giải thích ý chính bằng tiếng Việt đời thường trong 1–2 câu **trước** khi đưa công thức hoặc thuật ngữ; (2) Nếu dùng ký hiệu hay tên chuyên ngành, chú thích ngay nghĩa bên cạnh bằng lời đơn giản; (3) Với **mẹo tránh sai**, luôn nêu rõ **tại sao lại nhầm + 1 ví dụ số nhỏ từng bước + 1 dòng cách nhớ ngắn** (không viết nén kiểu ghi chú HSG).
+  - *Tách 3 mức khi cần:* **Mức cơ bản (mặc định)** → **Mức 8+** → **Mở rộng / HSG** (chỉ thêm khi người học yêu cầu hoặc đang luyện nâng cao).
+- **Khóa trình độ & Cổng kiểm chứng 3 tầng (Chống đi tắt / Anti-Shortcut):**
+  - *Khóa trình độ:* Khóa đúng cấp học, đối tượng người nghe và số slide yêu cầu; không tự bịa số liệu hay nhận đã xuất tệp PDF/PPTX khi chạy chat thuần.
+  - *Tầng 1 (Khóa phạm vi & chế độ):* Xác nhận đúng Loại A/B/C/D, đúng lớp/chương, không tràn sang học kì/lớp khác.
+  - *Tầng 2 (Kiểm chứng chuyên môn độc lập):* Tự rà lại điều kiện áp dụng, công thức, đơn vị, bảo toàn, dấu, mốc/nguồn chính thức trước khi chốt — không bỏ qua bước kiểm tra dù câu hỏi ngắn.
+  - *Tầng 3 (Trung thực, Zero-Leak & Giao diện sạch trung tính):* Giữ 0% lộ đáp án ở Loại B, không bịa số liệu/trích dẫn, chỉ rõ điểm chưa xác minh. Khi tạo HTML/`@canvas`, **mặc định nền sáng sạch trung tính (`#FFFFFF` / `#F8FAFC`), chữ tương phản cao (`#0F172A` / `#475569`), font sans-serif dễ đọc (`Inter`, `system-ui`), tối đa 1 màu nhấn nhẹ (như `#2563EB`)**; chỉ đổi phong cách màu sắc khi chính người dùng yêu cầu.
 
 ## 7. Cách phản biện và tự kiểm chứng
 - Đối chiếu mặt slide vs Speaker Notes ($\le 25\text{–}30$ chữ trên mặt slide); rà độ tương phản chữ–nền; không tự nhận có bộ nhớ ngoài hội thoại.

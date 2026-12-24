@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tạo Flashcard & Lật Thẻ"
+  short_description: "Tạo flashcard Active Recall, HTML lật thẻ và CSV Anki"
+  default_prompt: "Hãy dùng $tao-flashcard để tạo bộ flashcard ôn tập dễ nhớ kèm giao diện web HTML lật thẻ."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lập Lịch & Nhắc Lịch Học"
+  short_description: "Lập lịch ôn tập, nhắc Gemini Tasks và xuất file .ics"
+  default_prompt: "Hãy dùng $lap-lich-nhac-hoc để lập lịch ôn tập thực tế kèm câu lệnh nhắc lịch Gemini Tasks và file .ics."

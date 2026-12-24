@@ -2,15 +2,15 @@
 ### 🐾 Dành Cho Học Sinh THPT, Thầy Cô Giáo & Phụ Huynh
 
 > **Phiên bản:** `Beta v0.1.2-beta`  
-> **Chủ nhiệm dự án:** **Nguyễn Duy Quang** (📞 `0795277227` | ✉️ `poiairo4628@gmail.com`)  
+> **Chủ nhiệm dự án:** **Nguyễn Duy Quang** (✉️ `poiairo4628@gmail.com`)  
 > **Kho lưu trữ mã nguồn mở:** [`https://github.com/Wothing0406/EduSkills-VN`](https://github.com/Wothing0406/EduSkills-VN)
 
 ---
 
-## 🍵 1. Triết Lý Thiết Kế: "Matcha Mèo Ú Tối Giản"
+## 1. Triết Lý Thiết Kế: Giao Diện Sạch, Trung Tính & Dễ Đọc
 
 EduSkills-VN không phải là một công cụ giải bài hộ để đối phó. Đây là một **Hệ Thống Trợ Lý Sư Phạm Đa Tác Nhân (Agentic Educational Brain)** được thiết kế với mục tiêu:
-1. **Dịu Mắt & Tinh Gọn:** Gam màu xanh matcha latte kết hợp bọt sữa kem mềm xua tan áp lực phòng thi căng thẳng, bảo vệ thị lực học sinh khi tự học đêm muộn.
+1. **Trung Tính & Dễ Đọc:** Giao diện nền sáng sạch, độ tương phản cao, chữ rõ ràng, không áp đặt bảng màu cá nhân lên người học (người dùng có thể tự yêu cầu phong cách khác khi tạo học liệu).
 2. **Triệt Tiêu Ảo Giác 100%:** Chỉ giải bài và sinh đề khi có dữ liệu đầu vào cụ thể (Document-First) và đối chiếu trực tiếp với từng cuốn **Sách Giáo Khoa cụ thể** trên Google Drive Cloud.
 3. **Khơi Mở Tư Duy Socrates:** Không đưa đáp số thô, mà dẫn dắt từng bước để học sinh tự hiểu bản chất, phát hiện bẫy và tự giải được các bài tương tự.
 

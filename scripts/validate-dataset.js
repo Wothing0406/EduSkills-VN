@@ -1,7 +1,7 @@
 /**
  * EduSkills-VN Dataset Validator & Static Bundle Compiler (v2.0.0)
  * Theo chuẩn Universal Agentic Skill Specification (UASS v2.0 - Độc lập Hệ sinh thái)
- * Tác giả: Nguyễn Duy Quang | Hotline: 0795277227 | Email: poiairo4628@gmail.com
+ * Tác giả: Nguyễn Duy Quang | Email: poiairo4628@gmail.com
  */
 
 const fs = require('fs');
@@ -37,6 +37,13 @@ const UNIVERSITY_STAGE1_SKILLS = [
   'phuong-phap-nghien-cuu',
   'tu-van-huong-nghiep-tuyen-sinh',
   'tu-van-tam-ly-hoc-duong'
+];
+
+const STUDY_TOOLS_SKILLS = [
+  'tao-quiz',
+  'tao-flashcard',
+  'thiet-ke-so-do-anh',
+  'lap-lich-nhac-hoc'
 ];
 
 const MIN_SKILL_CONTENT_LENGTH = 3500; // Chặn đứng các file stub sơ sài
@@ -131,31 +138,61 @@ function runValidation(silent = false) {
   if (!silent) {
     console.log('\n=============================================================');
     console.log('  🔍 EDUSKILLS-VN: KIỂM ĐỊNH DATASET KỸ NĂNG (UASS v2.0)');
-    console.log('  Tác giả: Nguyễn Duy Quang | Hotline: 0795277227');
+    console.log('  Tác giả: Nguyễn Duy Quang | github.com/Wothing0406/EduSkills-VN');
     console.log('=============================================================\n');
   }
 
   const allFiles = scanSkills(SKILLS_DIR);
-  const files = allFiles.filter(f => !UNIVERSITY_STAGE1_SKILLS.includes(path.basename(path.dirname(f))));
+  const files = allFiles.filter(f => !UNIVERSITY_STAGE1_SKILLS.includes(path.basename(path.dirname(f))) && !STUDY_TOOLS_SKILLS.includes(path.basename(path.dirname(f))));
   const uniFiles = allFiles.filter(f => UNIVERSITY_STAGE1_SKILLS.includes(path.basename(path.dirname(f))));
+  const toolFiles = allFiles.filter(f => STUDY_TOOLS_SKILLS.includes(path.basename(path.dirname(f))));
 
   if (!silent) {
-    console.log(`📁 Tìm thấy ${files.length} SKILL.md THPT + ${uniFiles.length} SKILL.md Đại học/Nghiên cứu (Giai đoạn 1) trong skills/\n`);
+    console.log(`📁 Tìm thấy ${files.length} SKILL.md THPT + ${uniFiles.length} SKILL.md ĐH/NCKH/Tư vấn + ${toolFiles.length} SKILL.md Công cụ học tập trong skills/\n`);
   }
 
   const catalog = [];
   const report = {
     timestamp: new Date().toISOString(),
-    standard: 'Universal Agentic Skill Specification (UASS v2.0 + Multidisciplinary Stage 1)',
+    standard: 'Universal Agentic Skill Specification (UASS v2.0 + Multidisciplinary Stage 1 + Study Tools)',
     totalScanned: files.length,
     validCount: 0,
     multidisciplinaryScanned: uniFiles.length,
     multidisciplinaryValidCount: 0,
+    studyToolsScanned: toolFiles.length,
+    studyToolsValidCount: 0,
     errorCount: 0,
     warningCount: 0,
     details: [],
-    multidisciplinaryDetails: []
+    multidisciplinaryDetails: [],
+    studyToolsDetails: []
   };
+
+  toolFiles.forEach(file => {
+    const skillDir = path.dirname(file);
+    const relPath = path.relative(path.join(__dirname, '..'), file).replace(/\\/g, '/');
+    const content = fs.readFileSync(file, 'utf-8');
+    const { meta } = parseFrontmatter(content);
+    const hasOpenAiYaml = fs.existsSync(path.join(skillDir, 'agents', 'openai.yaml'));
+    const refsDir = path.join(skillDir, 'references');
+    const hasReferences = fs.existsSync(refsDir) && fs.readdirSync(refsDir).length > 0;
+    const hasAll10Sections = Array.from({ length: 10 }, (_, i) => i + 1).every(n => new RegExp(`^##\\s+${n}\\.\\s+\\S+`, 'm').test(content));
+    const issues = [];
+    if (!meta.name) issues.push('Thiếu trường "name"');
+    if (!meta.description) issues.push('Thiếu trường "description"');
+    if (!hasOpenAiYaml) issues.push('Thiếu agents/openai.yaml');
+    if (!hasReferences) issues.push('Thiếu references/');
+    if (!hasAll10Sections) issues.push('Thiếu đủ 10 mục chuẩn');
+    const isValid = issues.length === 0;
+    if (isValid) {
+      report.studyToolsValidCount++;
+      if (!silent) console.log(`  ✅ [ĐẠT CHUẨN TOOL] ${meta.name.padEnd(22)} | ${String(content.length).padStart(5)} chars`);
+    } else {
+      report.errorCount++;
+      if (!silent) { console.log(`  ❌ [LỖI TOOL] ${relPath}`); issues.forEach(err => console.log(`      - ${err}`)); }
+    }
+    report.studyToolsDetails.push({ file: relPath, name: meta.name || 'UNKNOWN', isValid, hasOpenAiYaml, hasReferences, hasAll10Sections, issues });
+  });
 
   uniFiles.forEach(file => {
     const skillDir = path.dirname(file);

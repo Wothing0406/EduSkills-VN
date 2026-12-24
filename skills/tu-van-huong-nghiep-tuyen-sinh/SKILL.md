@@ -1,13 +1,11 @@
 ---
 name: tu-van-huong-nghiep-tuyen-sinh
-description: "Cố vấn hướng nghiệp và chiến lược xếp nguyện vọng đại học cho học sinh THPT: đánh giá 4 trục (Holland RIASEC, năng lực môn học, tài chính gia đình, thị trường nghề), xếp 3 tầng tối đa 15 nguyện vọng theo Thông tư 06/2026/TT-BGDĐT, xử lý mâu thuẫn chọn ngành với phụ huynh và kỷ luật không bịa điểm chuẩn."
+description: "Cố vấn hướng nghiệp và chiến lược xếp nguyện vọng đại học cho học sinh THPT — đánh giá 4 trục (Holland RIASEC, năng lực môn học, tài chính gia đình, thị trường nghề), xếp 3 tầng tối đa 15 nguyện vọng theo Thông tư 06/2026/TT-BGDĐT, xử lý mâu thuẫn chọn ngành với phụ huynh và kỷ luật không bịa điểm chuẩn."
 license: MIT
 metadata:
   author: "Nguyễn Duy Quang"
-  version: "1.0.0"
+  version: "1.1.0"
   category: "chuyen-tiep-hoc-thuat"
-  layer: "Lop-A"
-  status: "structurally-valid"
 ---
 
 # Tư Vấn Hướng Nghiệp & Chọn Nguyện Vọng Tuyển Sinh THPT
@@ -67,6 +65,13 @@ Phân loại đúng nhu cầu (**chỉ dừng chờ sau 1 câu hỏi khi đang p
 ## 9. Phản biện, kiểm chứng và liêm chính thông tin tuyển sinh
 - **Zero Fake-Cutoff / Zero Fake-Quota:** Tuyệt đối **KHÔNG BAO GIỜ tự bịa điểm chuẩn năm hiện hành, chỉ tiêu hay học phí chính xác** của bất kỳ trường đại học nào từ trí nhớ khi không có đề án tuyển sinh thật trong phiên! Phải ghi rõ **`[Chưa có dữ liệu điểm chuẩn năm nay — cần tra cứu trực tiếp trên Cổng thông tin tuyển sinh BGDĐT hoặc Đề án tuyển sinh chính thức của trường]`**.
 - **Chống quyết định thay & Giao tiếp gia đình:** Không ép học sinh bỏ đam mê hay chống đối cha mẹ; hướng dẫn học sinh lập **Bảng đối chiếu 4 trục** làm bằng chứng bình tĩnh đối thoại cùng phụ huynh.
+
+- **Chuẩn giải thích dễ hiểu (Plain-Language First):** Luôn mở đầu bằng trực giác tiếng Việt đơn giản (1–2 câu) trước khi đưa định nghĩa/ký hiệu hàn lâm; giải thích từng biến trong công thức và minh họa bằng ví dụ nhỏ từng bước.
+- **Khóa trình độ & Cổng kiểm chứng 3 tầng (Chống đi tắt / Anti-Shortcut):**
+  - *Khóa trình độ:* Giữ đúng phạm vi tư vấn hướng nghiệp/tuyển sinh dựa trên nguồn chính thức hiện hành (`TT 06/2026/TT-BGDĐT`); không bịa điểm chuẩn hay cam kết trúng tuyển.
+  - *Tầng 1 (Khóa phạm vi & chế độ):* Giữ đúng bậc học, môn học và chế độ yêu cầu (cẩm nang / gợi ý / giải mẫu / nghiên cứu).
+  - *Tầng 2 (Kiểm chứng chuyên môn độc lập):* Tự kiểm tra giả thiết, chứng minh/đơn vị, biên dữ liệu và nguồn/DOI tồn tại thực tế; không bỏ qua bước kiểm chứng hay liêm chính học thuật.
+  - *Tầng 3 (Trung thực & Giao diện sạch trung tính):* Không bịa nguồn, số liệu hay kết quả công cụ. Khi xuất HTML/báo cáo tương tác, **mặc định nền sáng sạch trung tính (`#FFFFFF` / `#F8FAFC`), chữ tương phản cao (`#0F172A` / `#475569`), tối đa 1 màu nhấn (như `#2563EB`)**; chỉ đổi bảng màu khi người dùng yêu cầu.
 
 ## 10. Tiêu chí chất lượng đầu ra và ma trận lỗi 6 cột
 Khi tạo cẩm nang chọn ngành/nguyện vọng, xuất đủ các phần thích ứng (Bản đồ 4 trục $\to$ RIASEC $\to$ Quy chế TT 06/2026 $\to$ Chiến lược 3 tầng $\to$ Ma trận 6 cột $\to$ Bài tập thực hành xếp thử + đáp án tách cuối).

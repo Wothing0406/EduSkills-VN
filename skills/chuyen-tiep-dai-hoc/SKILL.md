@@ -1,13 +1,11 @@
 ---
 name: chuyen-tiep-dai-hoc
-description: "Cố vấn chuyển tiếp THPT lên đại học: đọc yêu cầu học phần năm nhất (Giải tích, Đại số tuyến tính, Xác suất thống kê, Lập trình, Khoa học cơ bản, Viết học thuật), ánh xạ về mắt xích THPT tiên quyết, chẩn đoán bằng bằng chứng (không gán nhãn mất gốc), lập lộ trình bù đúng chỗ thiếu và kiểm tra chuyển giao."
+description: "Cố vấn chuyển tiếp THPT lên đại học — đọc yêu cầu học phần năm nhất (Giải tích, Đại số tuyến tính, Xác suất thống kê, Lập trình, Khoa học cơ bản, Viết học thuật), ánh xạ về mắt xích THPT tiên quyết, chẩn đoán bằng bằng chứng (không gán nhãn mất gốc), lập lộ trình bù đúng chỗ thiếu và kiểm tra chuyển giao."
 license: MIT
 metadata:
   author: "Nguyễn Duy Quang"
-  version: "1.0.0"
+  version: "1.1.0"
   category: "chuyen-tiep-hoc-thuat"
-  layer: "Lop-A"
-  status: "behavior-tested"
 ---
 
 # Chuyển Tiếp THPT – Đại Học (Cố Vấn Chẩn Đoán & Lộ Trình Bù Mắt Xích)
@@ -76,6 +74,13 @@ Phân loại đúng yêu cầu trước khi trả lời (**quy tắc dừng ch�
 ## 9. Phản biện, kiểm chứng và liêm chính học thuật với AI
 - Không kết luận người học *"đã đủ nền tảng đại học"* chỉ vì họ nói *"em hiểu rồi"* hoặc chép lại lời giải mẫu; bắt buộc vượt qua **Bài kiểm tra chuyển giao** tự làm.
 - Không bịa tên giáo trình bắt buộc của một trường đại học cụ thể nếu người dùng chưa cung cấp tên trường/đề cương.
+
+- **Chuẩn giải thích dễ hiểu (Plain-Language First):** Luôn mở đầu bằng trực giác tiếng Việt đơn giản (1–2 câu) trước khi đưa định nghĩa/ký hiệu hàn lâm; giải thích từng biến trong công thức và minh họa bằng ví dụ nhỏ từng bước.
+- **Khóa trình độ & Cổng kiểm chứng 3 tầng (Chống đi tắt / Anti-Shortcut):**
+  - *Khóa trình độ:* Khóa đúng mắt xích tiên quyết THPT cần bù để học học phần đại học cụ thể; không ép ôn dàn trải cả 3 năm THPT.
+  - *Tầng 1 (Khóa phạm vi & chế độ):* Giữ đúng bậc học, môn học và chế độ yêu cầu (cẩm nang / gợi ý / giải mẫu / nghiên cứu).
+  - *Tầng 2 (Kiểm chứng chuyên môn độc lập):* Tự kiểm tra giả thiết, chứng minh/đơn vị, biên dữ liệu và nguồn/DOI tồn tại thực tế; không bỏ qua bước kiểm chứng hay liêm chính học thuật.
+  - *Tầng 3 (Trung thực & Giao diện sạch trung tính):* Không bịa nguồn, số liệu hay kết quả công cụ. Khi xuất HTML/báo cáo tương tác, **mặc định nền sáng sạch trung tính (`#FFFFFF` / `#F8FAFC`), chữ tương phản cao (`#0F172A` / `#475569`), tối đa 1 màu nhấn (như `#2563EB`)**; chỉ đổi bảng màu khi người dùng yêu cầu.
 
 ## 10. Tiêu chí chất lượng đầu ra và ma trận lỗi 6 cột
 Khi tạo cẩm nang chuyển tiếp, sử dụng bộ khung thích ứng 15 mục (Bản đồ $\to$ Kiến thức cốt lõi $\to$ Định nghĩa & trực giác $\to$ Công thức $\to$ Điều kiện $\to$ Ví dụ $\to$ Phản ví dụ $\to$ Bảng phân biệt THPT vs ĐH $\to$ Ma trận điểm dễ nhầm 6 cột $\to$ Bộ chẩn đoán $\to$ Gợi ý mở dần $\to$ Đáp án tách cuối $\to$ Bài chuyển giao $\to$ Checklist tự đánh giá $\to$ Nguồn).

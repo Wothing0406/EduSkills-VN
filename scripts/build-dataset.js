@@ -1,7 +1,7 @@
 /**
  * EduSkills-VN Dataset & Universal Prompt Bundle Builder (v2.0.0)
  * Biên dịch toàn bộ 16 Skills, CSDL Sách Giáo Khoa & Bộ Master Prompts Độc Lập Hệ Sinh Thái
- * Tác giả: Nguyễn Duy Quang | Hotline: 0795277227 | Email: poiairo4628@gmail.com
+ * Tác giả: Nguyễn Duy Quang | Email: poiairo4628@gmail.com
  */
 
 const fs = require('fs');

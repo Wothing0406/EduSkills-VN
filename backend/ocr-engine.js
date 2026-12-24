@@ -5,7 +5,7 @@
  *   - Quét chữ thực tế từ hình ảnh (Tesseract OCR song ngữ vie+eng với fallback an toàn)
  *   - Bóc tách thông minh Toán LaTeX (bảo vệ URL/ngày tháng/đơn vị), Vật lí SI, Hóa học IUPAC, Sinh học, Ngữ văn, Tin học, Địa lí, Lịch sử, KTPL, Tiếng Anh, Công nghệ
  *   - Ma trận Bẫy Nhận thức (Cognitive Trap Matrix), Dynamic Few-Shot Exemplars & Chain-of-Verification (CoVe) cho đủ 16/16 kỹ năng
- * Tác giả: Nguyễn Duy Quang | Hotline: 0795277227 | Email: poiairo4628@gmail.com
+ * Tác giả: Nguyễn Duy Quang | Email: poiairo4628@gmail.com
  */
 
 const fs = require('fs');
@@ -87,8 +87,8 @@ const COMPETENCY_TIERS = {
     name: 'Nhận Biết & Thông Hiểu',
     scoreTarget: 'Điểm 5.0 - 7.0 (Nền Tảng Vững Chắc)',
     badge: 'Cấp độ 1 • Cơ bản',
-    color: '#2E7D32',
-    bg: '#E8F5E9',
+    color: '#334155',
+    bg: '#F1F5F9',
     description: 'Trực quan hóa định nghĩa, giải thích ký hiệu và công thức SGK chuẩn, nắm rõ bản chất hiện tượng và chống điểm liệt.'
   },
   'vd': {

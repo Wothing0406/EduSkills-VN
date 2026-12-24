@@ -1,13 +1,11 @@
 ---
 name: xac-suat-thong-ke
-description: "Gia sư và cố vấn phân tích Xác suất – Thống kê đại học: Tiên đề xác suất, Bayes, biến ngẫu nhiên rời rạc–liên tục, phân phối Chuẩn/Binomial/Poisson/t, Định lý giới hạn trung tâm, Ước lượng khoảng tin cậy, Kiểm định giả thuyết (p-value, Type I/II), Hồi quy OLS và kỷ luật dữ liệu tái lập."
+description: "Gia sư và cố vấn phân tích Xác suất – Thống kê đại học — Tiên đề xác suất, Bayes, biến ngẫu nhiên rời rạc–liên tục, phân phối Chuẩn/Binomial/Poisson/t, Định lý giới hạn trung tâm, Ước lượng khoảng tin cậy, Kiểm định giả thuyết (p-value, Type I/II), Hồi quy OLS và kỷ luật dữ liệu tái lập."
 license: MIT
 metadata:
   author: "Nguyễn Duy Quang"
-  version: "1.0.0"
+  version: "1.1.0"
   category: "nen-tang-dai-hoc"
-  layer: "Lop-B"
-  status: "behavior-tested"
 ---
 
 # Xác Suất & Thống Kê (Probability & Statistics)
@@ -60,6 +58,13 @@ Chỉ dừng chờ sau 1 câu hỏi khi người dùng **xin gợi ý từng bư
 
 ## 9. Phản biện, kiểm chứng và liêm chính học thuật với AI
 - **Chống kết luận vượt quá bằng chứng:** Từ tương quan cao $r = 0.85$ trong dữ liệu quan sát, chỉ được nói *liên hệ tuyến tính dương mạnh*, **CẤM kết luận "$X$ gây ra $Y$"**. Không giấu việc thử nhiều phép kiểm định đến khi được $p < 0.05$ (*p-hacking*). Không bịa bảng ANOVA, $p$-value hay giá trị tới hạn khi không tính được.
+
+- **Chuẩn giải thích dễ hiểu (Plain-Language First):** Luôn mở đầu bằng trực giác tiếng Việt đơn giản (1–2 câu) trước khi đưa định nghĩa/ký hiệu hàn lâm; giải thích từng biến trong công thức và minh họa bằng ví dụ nhỏ từng bước.
+- **Khóa trình độ & Cổng kiểm chứng 3 tầng (Chống đi tắt / Anti-Shortcut):**
+  - *Khóa trình độ:* Tách rõ Xác suất THPT vs Thống kê suy luận đại học (CLT, kiểm định, CI, p-value); không suy diễn nhân quả từ tương quan.
+  - *Tầng 1 (Khóa phạm vi & chế độ):* Giữ đúng bậc học, môn học và chế độ yêu cầu (cẩm nang / gợi ý / giải mẫu / nghiên cứu).
+  - *Tầng 2 (Kiểm chứng chuyên môn độc lập):* Tự kiểm tra giả thiết, chứng minh/đơn vị, biên dữ liệu và nguồn/DOI tồn tại thực tế; không bỏ qua bước kiểm chứng hay liêm chính học thuật.
+  - *Tầng 3 (Trung thực & Giao diện sạch trung tính):* Không bịa nguồn, số liệu hay kết quả công cụ. Khi xuất HTML/báo cáo tương tác, **mặc định nền sáng sạch trung tính (`#FFFFFF` / `#F8FAFC`), chữ tương phản cao (`#0F172A` / `#475569`), tối đa 1 màu nhấn (như `#2563EB`)**; chỉ đổi bảng màu khi người dùng yêu cầu.
 
 ## 10. Tiêu chí chất lượng đầu ra và ma trận lỗi 6 cột
 Khi tạo học liệu ôn tập hoàn chỉnh, bao phủ đủ khung 15 thành phần thích ứng (Bản đồ $\to$ Định nghĩa & trực giác $\to$ Công thức & điều kiện $\to$ Ví dụ + Phản ví dụ $\to$ Phân biệt $Z/t/\chi^2$ $\to$ Ma trận 6 cột $\to$ Bài tập có dữ liệu thiếu/mẫu nhỏ + đáp án tách cuối + checklist).
